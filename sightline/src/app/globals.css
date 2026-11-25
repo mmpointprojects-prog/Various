@@ -159,10 +159,16 @@ a{color:inherit}
 .hero{display:flex; flex-direction:column; gap:10px; max-width:70ch; padding-block:12px 4px}
 .hero h1{font-size:clamp(28px,4vw,40px); line-height:1.08}
 .hero p{margin:0; color:var(--muted); font-size:15px}
-.venue-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px}
+.venue-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:16px}
 .venue-card{display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; text-decoration:none; color:inherit; transition:border-color .15s}
 .venue-card:hover, .venue-card:focus-visible{border-color:var(--accent)}
-.venue-card h2{font-size:18px}
+.venue-card h3{font-size:18px; margin:0}
+.state-jump{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px}
+.state-jump a{font-size:13px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:inherit}
+.state-jump a:hover, .state-jump a:focus-visible{border-color:var(--accent)}
+.state-jump span{color:var(--muted); margin-left:2px}
+.state-group{margin:0 0 28px; scroll-margin-top:16px}
+.state-h{font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 12px}
 .venue-card .city{color:var(--muted); font-size:13px; margin:0}
 .venue-card .chips{display:flex; flex-wrap:wrap; gap:6px}
 .venue-card .next{font-size:13px; margin:0; border-top:1px solid var(--line); padding-top:10px}

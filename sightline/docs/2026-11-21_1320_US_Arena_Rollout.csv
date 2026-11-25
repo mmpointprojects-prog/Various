@@ -4,18 +4,18 @@ wave,venue_id,arena,city,state,nba,nhl,status,notes
 0,benchmark-international-arena,Benchmark International Arena,Tampa,FL,,Lightning,built,
 0,amerant-bank-arena,Amerant Bank Arena,Sunrise,FL,,Panthers,built,
 0,vystar-veterans-memorial-arena,VyStar Veterans Memorial Arena,Jacksonville,FL,,,built,ECHL only
-1,chase-center,Chase Center,San Francisco,CA,Warriors,,sample (awaiting OK),Two-level bowl; club/courtside sections not modeled
-1,crypto-com-arena,Crypto.com Arena,Los Angeles,CA,Lakers,Kings,queued,
-1,intuit-dome,Intuit Dome,Inglewood,CA,Clippers,,queued,Basketball-only; steep south wall does not fit the even bowl
-1,golden-1-center,Golden 1 Center,Sacramento,CA,Kings,,queued,
-1,sap-center,SAP Center,San Jose,CA,,Sharks,queued,
-1,honda-center,Honda Center,Anaheim,CA,,Ducks,queued,
-1,climate-pledge-arena,Climate Pledge Arena,Seattle,WA,,Kraken,queued,
-1,moda-center,Moda Center,Portland,OR,Trail Blazers,,queued,
-1,t-mobile-arena,T-Mobile Arena,Las Vegas,NV,,Golden Knights,queued,
-1,mortgage-matchup-center,Mortgage Matchup Center,Phoenix,AZ,Suns,,queued,Renamed from Footprint Center (Oct 2025)
-1,delta-center,Delta Center,Salt Lake City,UT,Jazz,Mammoth,queued,Hockey layout has obstructed end seats
-1,ball-arena,Ball Arena,Denver,CO,Nuggets,Avalanche,queued,
+1,chase-center,Chase Center,San Francisco,CA,Warriors,,built,Two-level bowl; club/courtside sections not modeled
+1,crypto-com-arena,Crypto.com Arena,Los Angeles,CA,Lakers,Kings,built,
+1,intuit-dome,Intuit Dome,Inglewood,CA,Clippers,,deferred,Asymmetric bowl (The Wall) and layered section names; needs a custom shape
+1,golden-1-center,Golden 1 Center,Sacramento,CA,Kings,,built,
+1,sap-center,SAP Center,San Jose,CA,,Sharks,built,
+1,honda-center,Honda Center,Anaheim,CA,,Ducks,built,
+1,climate-pledge-arena,Climate Pledge Arena,Seattle,WA,,Kraken,built,
+1,moda-center,Moda Center,Portland,OR,Trail Blazers,,built,
+1,t-mobile-arena,T-Mobile Arena,Las Vegas,NV,,Golden Knights,built,
+1,mortgage-matchup-center,Mortgage Matchup Center,Phoenix,AZ,Suns,,built,Renamed from Footprint Center (Oct 2025)
+1,delta-center,Delta Center,Salt Lake City,UT,Jazz,Mammoth,deferred,Mixed numbering (1–22 / 103–137 / 500s / 600s) and partial hockey layout; needs a custom shape
+1,ball-arena,Ball Arena,Denver,CO,Nuggets,Avalanche,built,
 2,american-airlines-center,American Airlines Center,Dallas,TX,Mavericks,Stars,queued,
 2,toyota-center,Toyota Center,Houston,TX,Rockets,,queued,
 2,frost-bank-center,Frost Bank Center,San Antonio,TX,Spurs,,queued,

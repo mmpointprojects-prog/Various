@@ -49,10 +49,13 @@ export function ringPt(L: Level, f: number, t: number): [number, number] {
   return rawPt(L, f, warpT(L, t));
 }
 
-export const thetaOf = (L: Level, num: number) => 180 + (num - L.centerNum) * (360 / L.count);
+const stepOf = (L: Level) => L.step ?? 1;
+/** Section number of the i-th section on a ring (0-based). */
+export const numOf = (L: Level, i: number) => L.first + i * stepOf(L);
+export const thetaOf = (L: Level, num: number) => 180 + ((num - L.centerNum) / stepOf(L)) * (360 / L.count);
 export function numAt(L: Level, thetaDeg: number) {
-  const v = (thetaDeg - 180) / (360 / L.count) + L.centerNum;
-  return L.first + (((Math.round(v) - L.first) % L.count) + L.count) % L.count;
+  const s = stepOf(L), v = (thetaDeg - 180) / (360 / L.count) + (L.centerNum - L.first) / s;
+  return L.first + ((((Math.round(v)) % L.count) + L.count) % L.count) * s;
 }
 
 /** The venue's rings from the floor up: lower, middle (if any), upper. */
@@ -67,7 +70,7 @@ export function sectionsFor(levels: Levels, setup: Setup): Section[] {
   for (const L of ringsOf(levels)) {
     const step = 360 / L.count;
     for (let i = 0; i < L.count; i++) {
-      const num = L.first + i, c = thetaOf(L, num), id = secId(L, num);
+      const num = numOf(L, i), c = thetaOf(L, num), id = secId(L, num);
       out.push({ id, kind: L.key, level: L, c, a0: c - step / 2, a1: c + step / 2, blocked: setup.closed.includes(id) } satisfies BowlSection);
     }
   }

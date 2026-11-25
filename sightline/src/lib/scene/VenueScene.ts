@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { clamp, hash, numAt, rad, ringPt, ringsOf, seatPos, secId, thetaOf, topOf } from '../geometry.ts';
+import { clamp, hash, numAt, rad, ringPt, numOf, ringsOf, seatPos, secId, thetaOf, topOf } from '../geometry.ts';
 import type { Level, Pick, Section, Setup, Venue } from '../types.ts';
 import { ribbonTexture, scoreboardTexture, stageScreenTexture, suiteTexture, surfaceTexture } from './textures.ts';
 
@@ -350,7 +350,7 @@ export class VenueScene {
     for (const L of rings) {
       const stp = 360 / L.count;
       for (let i = 0; i < L.count; i++) {
-        const ang = rad(thetaOf(L, L.first + i) + stp / 2);
+        const ang = rad(thetaOf(L, numOf(L, i)) + stp / 2);
         for (let r = 1; r <= L.rows; r++) { const q = ringPt(L, (r - 0.5) / L.rows, ang); steps.push([q[0], L.y0 + (r - 1) * L.rise + 0.12, q[1]]); }
       }
     }
