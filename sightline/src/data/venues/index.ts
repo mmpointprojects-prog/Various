@@ -11,10 +11,21 @@ import { honda } from './honda.ts';
 import { climate } from './climate.ts';
 import { moda } from './moda.ts';
 import { mortgageMatchup } from './mortgage-matchup.ts';
+import { americanAirlines } from './american-airlines.ts';
+import { toyota } from './toyota.ts';
+import { frostBank } from './frost-bank.ts';
+import { paycom } from './paycom.ts';
+import { smoothieKing } from './smoothie-king.ts';
+import { fedexforum } from './fedexforum.ts';
+import { bridgestone } from './bridgestone.ts';
+import { stateFarm } from './state-farm.ts';
+import { spectrum } from './spectrum.ts';
+import { lenovo } from './lenovo.ts';
+import { capitalOne } from './capital-one.ts';
 import { kaseya } from './kaseya.ts';
 import { kia } from './kia.ts';
 import { vystar } from './vystar.ts';
 
-/** Venues in display order. Event lists are snapshots of public schedules taken 2026-11-18 (Chase Center: 2026-11-21; wave 1 West arenas: 2026-11-25). */
-export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup];
+/** Venues in display order. Event lists are snapshots of public schedules taken 2026-11-18 (Chase Center: 2026-11-21; wave 1 West and wave 2 South/Mid-Atlantic arenas: 2026-11-25). */
+export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne];
 export const SCHEDULE_AS_OF = '2026-11-18';

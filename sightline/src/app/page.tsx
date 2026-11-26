@@ -5,7 +5,8 @@ import type { Venue, VenueEvent } from '@/lib/types.ts';
 export const revalidate = 3600;
 
 const STATE_NAMES: Record<string, string> = {
-  AZ: 'Arizona', CA: 'California', CO: 'Colorado', FL: 'Florida', NV: 'Nevada', OR: 'Oregon', UT: 'Utah', WA: 'Washington',
+  AZ: 'Arizona', CA: 'California', CO: 'Colorado', DC: 'Washington, D.C.', FL: 'Florida', GA: 'Georgia', LA: 'Louisiana', NC: 'North Carolina',
+  NV: 'Nevada', OK: 'Oklahoma', OR: 'Oregon', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', WA: 'Washington',
 };
 
 export default async function Home() {
