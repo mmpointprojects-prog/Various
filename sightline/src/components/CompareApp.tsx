@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { clamp, rowsOf, seatPos, secSub, secTitle, sectionsFor } from '@/lib/geometry.ts';
 import { metrics } from '@/lib/scoring.ts';
-import type { Pick, PickLetter, Section, SetupId, Venue, VenueEvent } from '@/lib/types.ts';
+import type { Pick, PickLetter, Section, Setup, SetupId, Venue, VenueEvent } from '@/lib/types.ts';
 import type { Quality, VenueScene } from '@/lib/scene/VenueScene.ts';
 import { LETTERS, PICK_COLOR, scoreColor } from './colors.ts';
 import { SeatMap } from './SeatMap.tsx';
@@ -15,11 +15,15 @@ interface Props {
   asOf: string;
 }
 
-const SETUP_ORDER: SetupId[] = ['end', 'basketball', 'hockey'];
+const SETUP_ORDER: SetupId[] = ['end', 'football', 'basketball', 'hockey'];
 const storageKey = (venueId: string) => `sightline:${venueId}`;
 
 function defaultsFor(venue: Venue, setupId: SetupId): Pick[] {
   return (venue.defaults[setupId] ?? []).map((p) => ({ ...p, yaw: 0, pitch: 0 }));
+}
+
+function surfaceWord(setup: Setup) {
+  return setup.sport === 'football' ? 'field' : setup.sport === 'hockey' ? 'ice' : setup.sport ? 'court' : 'stage';
 }
 
 function fmtDate(iso: string) {
@@ -278,7 +282,7 @@ export function CompareApp({ venue, events, eventsSource, asOf }: Props) {
                   <div className="view">
                     <canvas
                       ref={(el) => { if (el) canvases.current[L] = el; else delete canvases.current[L]; }}
-                      aria-label={`Rendered view of the ${setup.sport ? 'court' : 'stage'} from ${secTitle(sec)}, row ${p.row}`}
+                      aria-label={`Rendered view of the ${surfaceWord(setup)} from ${secTitle(sec)}, row ${p.row}`}
                       onPointerDown={onPointerDown(L)} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
                     />
                     {glError && <p className="gl-error">This browser can’t show 3D views (WebGL is off).</p>}

@@ -13,6 +13,7 @@ This version covers five Florida arenas plus Chase Center (San Francisco), the f
 | Benchmark International Arena | Tampa | Concerts, Lightning hockey |
 | Amerant Bank Arena | Sunrise | Concerts, Panthers hockey |
 | VyStar Veterans Memorial Arena | Jacksonville | Concerts, Icemen hockey |
+| Raymond James Stadium | Tampa | Concerts, Buccaneers and bowl-game football |
 
 ## Run it
 
@@ -62,7 +63,10 @@ row and section numbering. What changes from event to event is the **setup**:
 
 - where the stage or playing surface is,
 - which sections are closed (for example, behind an end stage),
-- what's on the floor (standing sections, courtside seats, or nothing for hockey).
+- what's on the floor (standing sections, courtside seats, or nothing for hockey),
+- for stadiums, the stage size (`stageScale`), the distance range used for scoring (`range`) and whether it's a day game (`daylight`).
+
+A venue flagged `openAir` has no roof: sky and sun instead of a ceiling rig. Raymond James Stadium (Tampa) is the first one, with a football setup (field, goal posts, end-zone video boards) next to its end-stage concert setup.
 
 Seats are spaced by distance around the bowl, so end and sideline sections come out the same width.
 
@@ -79,7 +83,7 @@ Seats are spaced by distance around the bowl, so end and sideline sections come 
 
 `supabase/migrations/20261119000000_init.sql` creates `venues`, `levels`, `setups`, `floor_sections` and `events`,
 all readable by the public and not writable from the browser (row level security). `supabase/seed.sql` loads the
-five venues and their events, and can be run again safely to update them.
+the venues and their events, and can be run again safely to update them. `20261211000000_stadium_support.sql` adds the football setup and the open-air and scale columns.
 
 The Supabase project isn't created yet: the account's organization is at its free-tier limit of two active
 projects.
@@ -90,6 +94,7 @@ projects.
   Production accuracy needs official seat maps or a 3D vendor.
 - Club rings, suites, loge boxes and a few small sections aren't modeled. Each venue lists what's missing on its page.
 - Prices are samples. Real prices come once a ticket data partner (Ticket Evolution or TicketNetwork) is approved.
-- Event lists are a snapshot of public schedules from 2026-11-18. Events marked "confirm before buying" come from
+- Event lists are a snapshot of public schedules from 2026-11-18 (Raymond James Stadium: 2026-12-11). Events marked "confirm before buying" come from
   only one source.
+- Raymond James Stadium: the 300 Level numbering (301–346) is inferred. Dirt events (Monster Jam, Supercross) and the Breakaway festival are not listed. Show times that sources disagree on are left blank.
 - Not affiliated with any venue, team or ticket seller. No logos are used.

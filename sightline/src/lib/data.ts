@@ -24,7 +24,7 @@ export async function getEvents(venue: Venue, today = new Date()): Promise<Event
     if (!error && data) return { events: data as VenueEvent[], source: 'database', asOf: todayIso };
   }
   const events = venue.events.filter((e) => e.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date));
-  return { events, source: 'bundled', asOf: SCHEDULE_AS_OF };
+  return { events, source: 'bundled', asOf: venue.scheduleAsOf ?? SCHEDULE_AS_OF };
 }
 
 export const formatDate = (iso: string) => {

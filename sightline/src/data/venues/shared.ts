@@ -64,3 +64,32 @@ export function range(a: number, b: number, first: number, last: number, prefix 
   for (let n = a; ; n = n === last ? first : n + step) { out.push(prefix + n); if (n === b) break; }
   return out;
 }
+
+// ---- Open-air football stadiums ----
+// The field runs north-south: goal lines at z = ±150, end zones to z = ±180, sidelines at x = ±80 (units are feet).
+// Concerts put the stage in the north end zone and seat the field.
+
+export const STADIUM_STAGE_FRONT = -145;  // z of the stage's front edge (just inside the goal line)
+export const STADIUM_STAGE_SCALE = 1.7;   // stadium stages are bigger than arena stages
+
+export const stadiumEndSetup = (closed: string[], floor: FloorSection[], note: string): Setup => ({
+  id: 'end', label: 'End stage', closed, floor, note,
+  stageScale: STADIUM_STAGE_SCALE,
+  range: { near: 40, far: 650 },
+  target: { x: 0, y: 17 * STADIUM_STAGE_SCALE, z: STADIUM_STAGE_FRONT - 16 * STADIUM_STAGE_SCALE },
+  front: { x: 0, y: 6 * STADIUM_STAGE_SCALE, z: STADIUM_STAGE_FRONT },
+});
+
+export const footballSetup = (note: string): Setup => ({
+  id: 'football', label: 'Football', sport: 'football', closed: [], floor: [], note,
+  range: { near: 60, far: 560 },
+  daylight: true,
+  target: { x: 0, y: 2, z: 0 },
+});
+
+/** Field-level concert floor, three blocks across and four deep from the stage: F1-F3 front, F4-F6, F7-F9, F10-F12 back. */
+export function stadiumFloor(): FloorSection[] {
+  const xs = [-84, -28, 28, 84], zs = [STADIUM_STAGE_FRONT + 10, -57, 21, 99, 177], out: FloorSection[] = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) out.push(fsec(r * 3 + c + 1, xs[c], xs[c + 1], zs[r], zs[r + 1], 28));
+  return out;
+}

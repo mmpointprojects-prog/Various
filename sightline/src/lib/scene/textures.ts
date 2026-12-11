@@ -52,7 +52,30 @@ export const ribbonTexture = (sport: boolean) => canvasTexture(1024, 32, (g, w, 
   for (let x = 20; x < w; x += 340) g.fillText(sport ? 'DEFENSE  ·  MAKE SOME NOISE' : 'ENJOY THE SHOW  ·  SIGHTLINE', x, 23);
 }, true);
 
-export function surfaceTexture(kind: 'hockey' | 'basketball') {
+export function surfaceTexture(kind: 'hockey' | 'basketball' | 'football') {
+  if (kind === 'football') return canvasTexture(640, 1440, (g, w, h) => {
+    const k = 4; // 4 px per foot: 160 x 360 ft, goal lines 30 ft in from each end
+    for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? '#3f8a49' : '#468f50'; g.fillRect(0, i * 15 * k, w, 15 * k); } // mowing stripes, 5 yd each
+    g.fillStyle = '#7b2a35'; g.fillRect(0, 0, w, 30 * k);
+    g.fillStyle = '#26427a'; g.fillRect(0, h - 30 * k, w, 30 * k);
+    g.fillStyle = '#f4f6f2';
+    for (let yd = 0; yd <= 100; yd += 5) { const y = (30 + yd * 3) * k, t = yd % 10 ? 2 : 4; g.fillRect(0, y - t / 2, w, t); } // yard lines, bold every 10
+    for (let yd = 1; yd < 100; yd++) { // hash marks and sideline ticks
+      const y = (30 + yd * 3) * k;
+      for (const x of [80 - 9.25, 80 + 9.25]) g.fillRect(x * k - 1, y - 1, 3, 2);
+      g.fillRect(0, y - 1, 6, 2); g.fillRect(w - 6, y - 1, 6, 2);
+    }
+    g.fillRect(0, 0, 5, h); g.fillRect(w - 5, 0, 5, h); g.fillRect(0, 0, w, 5); g.fillRect(0, h - 5, w, 5);
+    g.font = 'bold 96px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let yd = 10; yd <= 90; yd += 10) { // yard numbers, upright when seen from the sidelines
+      const txt = String(yd <= 50 ? yd : 100 - yd), y = (30 + yd * 3) * k;
+      g.save(); g.translate(18 * k, y); g.rotate(Math.PI / 2); g.fillText(txt, 0, 0); g.restore();
+      g.save(); g.translate(w - 18 * k, y); g.rotate(-Math.PI / 2); g.fillText(txt, 0, 0); g.restore();
+    }
+    g.font = 'bold 54px sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)';
+    g.save(); g.translate(w / 2, 15 * k); g.fillText('END ZONE', 0, 0); g.restore();
+    g.save(); g.translate(w / 2, h - 15 * k); g.rotate(Math.PI); g.fillText('END ZONE', 0, 0); g.restore();
+  });
   if (kind === 'hockey') return canvasTexture(460, 1040, (g, w) => {
     const k = 5; // 5 px per foot, rink 92 x 208
     g.fillStyle = '#eef3f8'; g.fillRect(0, 0, w, 1040);

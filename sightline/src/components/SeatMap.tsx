@@ -27,11 +27,12 @@ interface Props {
 export function SeatMap({ venue, setup, sections, picks, onToggle }: Props) {
   const U = venue.levels.upper, Lw = venue.levels.lower;
   const w = U.rx1 + 12, h = U.rz1 + 12;
+  const ms = Math.max(1, w / 185); // labels, strokes and pins grow with the size of the venue
   const picked = new Map<string, PickLetter>(picks.map((p) => [p.sec, p.L]));
   const shell = { ...U, rx1: U.rx1 + 6, rz1: U.rz1 + 6 };
 
   return (
-    <svg id="map" viewBox={`${-w} ${-h} ${2 * w} ${2 * h}`} role="group" aria-label="Seating map. The stage end is at the top.">
+    <svg id="map" viewBox={`${-w} ${-h} ${2 * w} ${2 * h}`} style={{ ['--ms' as string]: ms.toFixed(2) }} role="group" aria-label="Seating map. The stage end is at the top.">
       <defs>
         <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="5" height="5" className="hatch-bg" />
@@ -74,7 +75,7 @@ export function SeatMap({ venue, setup, sections, picks, onToggle }: Props) {
         const sp = seatPos(sec, p.row);
         return (
           <g key={'pin' + p.L} className="pin" pointerEvents="none">
-            <circle cx={sp.x.toFixed(1)} cy={sp.z.toFixed(1)} r="6" fill={PICK_COLOR[p.L]} />
+            <circle cx={sp.x.toFixed(1)} cy={sp.z.toFixed(1)} r={(6 * ms).toFixed(1)} fill={PICK_COLOR[p.L]} />
             <text x={sp.x.toFixed(1)} y={(sp.z + 0.3).toFixed(1)}>{p.L}</text>
           </g>
         );
@@ -96,6 +97,20 @@ function Surface({ setup, lower }: { setup: Setup; lower: Level }) {
       </g>
     );
   }
+  if (setup.sport === 'football') {
+    // 160 x 360 ft field: goal lines at z = ±150, a line every 5 yards (15 ft), end zones to ±180.
+    return (
+      <g pointerEvents="none">
+        <rect x="-80" y="-180" width="160" height="360" className="field" />
+        <rect x="-80" y="-180" width="160" height="30" className="ez ez-a" />
+        <rect x="-80" y="150" width="160" height="30" className="ez ez-b" />
+        {Array.from({ length: 21 }, (_, i) => -150 + i * 15).map((z) => (
+          <line key={z} x1="-80" x2="80" y1={z} y2={z} className={'field-l' + (z % 30 === 0 ? ' major' : '')} />
+        ))}
+        <text x="0" y="0" className="lbl field-t">FIELD</text>
+      </g>
+    );
+  }
   if (setup.sport === 'basketball') {
     return (
       <g pointerEvents="none">
@@ -107,11 +122,11 @@ function Surface({ setup, lower }: { setup: Setup; lower: Level }) {
       </g>
     );
   }
-  const F = setup.front?.z ?? -70;
+  const F = setup.front?.z ?? -70, k = setup.stageScale ?? 1;
   return (
     <g pointerEvents="none">
-      <rect x="-28" y={F - 26} width="56" height="26" rx="2" className="stage" />
-      <text x="0" y={F - 13} className="stage-t">STAGE</text>
+      <rect x={-28 * k} y={F - 26 * k} width={56 * k} height={26 * k} rx="2" className="stage" />
+      <text x="0" y={F - 13 * k} className="stage-t">STAGE</text>
     </g>
   );
 }

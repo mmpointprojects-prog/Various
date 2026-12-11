@@ -4,7 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { clamp, hash, numAt, rad, ringPt, numOf, ringsOf, seatPos, secId, thetaOf, topOf } from '../geometry.ts';
-import type { Level, Pick, Section, Setup, Venue } from '../types.ts';
+import type { Level, Pick, Section, Setup, Sport, Venue } from '../types.ts';
 import { ribbonTexture, scoreboardTexture, stageScreenTexture, suiteTexture, surfaceTexture } from './textures.ts';
 
 export type Quality = 'enhanced' | 'basic';
@@ -58,6 +58,7 @@ export class VenueScene {
   load(venue: Venue, setup: Setup, sections: Section[], quality: Quality) {
     const venueChanged = this.venue !== venue;
     this.venue = venue; this.setup = setup; this.sections = sections; this.quality = quality;
+    if (venueChanged) { this.camera.far = venue.openAir ? 2400 : 1000; this.camera.updateProjectionMatrix(); }
     if (venueChanged || !this.groups.static) this.buildStatic();
     this.buildBowl();
     this.buildStage();
@@ -81,9 +82,9 @@ export class VenueScene {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
-    const sport = !!this.setup.sport;
+    const sport = !!this.setup.sport, day = !!this.setup.daylight;
     if (this.enhanced) {
-      this.bloom.strength = sport ? 0.28 : 0.7; this.bloom.threshold = sport ? 0.9 : 0.78; this.bloom.radius = sport ? 0.35 : 0.5;
+      this.bloom.strength = day ? 0.08 : sport ? 0.28 : 0.7; this.bloom.threshold = day ? 0.95 : sport ? 0.9 : 0.78; this.bloom.radius = sport ? 0.35 : 0.5;
       this.composer.setSize(w, h);
       this.composer.render();
     } else {
@@ -103,15 +104,17 @@ export class VenueScene {
     this.floorMesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshLambertMaterial({ color: 0x1b1d24 }));
     this.floorMesh.rotation.x = -Math.PI / 2;
     g.add(this.floorMesh);
-    const ceil = new THREE.Mesh(new THREE.CircleGeometry(280, 64), new THREE.MeshLambertMaterial({ color: 0x0b0c12, side: THREE.DoubleSide }));
-    ceil.rotation.x = Math.PI / 2; ceil.position.y = this.venue.ceiling;
-    g.add(ceil);
+    if (!this.venue.openAir) {
+      const ceil = new THREE.Mesh(new THREE.CircleGeometry(280, 64), new THREE.MeshLambertMaterial({ color: 0x0b0c12, side: THREE.DoubleSide }));
+      ceil.rotation.x = Math.PI / 2; ceil.position.y = this.venue.ceiling;
+      g.add(ceil);
+    }
     this.replace('static', g);
   }
 
   private buildBowl() {
     const rings = ringsOf(this.venue.levels), closed = new Set(this.setup.closed), enh = this.enhanced;
-    const pos: number[] = [], col: number[] = [], SEG = 216;
+    const pos: number[] = [], col: number[] = [], SEG = this.venue.openAir ? 360 : 216;
     const C = (h: number) => new THREE.Color(h);
     const push = (q: number[][], c: THREE.Color) => {
       const [a, b, cc, d] = q;
@@ -159,49 +162,54 @@ export class VenueScene {
   }
 
   private buildStage() {
-    const G = new THREE.Group(), sport = this.setup.sport, enh = this.enhanced;
-    const scene = this.scene, fog = scene.fog as THREE.Fog;
-    this.ambient.intensity = (sport ? (enh ? 0.65 : 0.8) : enh ? 0.42 : 0.55) * PI;
-    this.hemi.intensity = (sport ? (enh ? 0.4 : 0.5) : enh ? 0.25 : 0.35) * PI;
-    const bg = sport ? 0x0d0f15 : enh ? 0x0b0a14 : 0x06070b;
+    const G = new THREE.Group(), sport = this.setup.sport, enh = this.enhanced, day = !!this.setup.daylight;
+    const scene = this.scene, fog = scene.fog as THREE.Fog, big = this.venue.openAir ? 1.8 : 1;
+    this.ambient.intensity = (day ? 0.95 : sport ? (enh ? 0.65 : 0.8) : enh ? 0.42 : 0.55) * PI;
+    this.hemi.intensity = (day ? 0.7 : sport ? (enh ? 0.4 : 0.5) : enh ? 0.25 : 0.35) * PI;
+    this.hemi.color.setHex(day ? 0xbfd8f2 : 0x8a96b8); this.hemi.groundColor.setHex(day ? 0x4a5a3e : 0x0d0d12);
+    const bg = day ? 0x8fb7e4 : sport ? 0x0d0f15 : enh ? 0x0b0a14 : 0x06070b;
     (scene.background as THREE.Color).setHex(bg);
-    fog.color.setHex(bg); fog.near = !sport && enh ? 90 : 260; fog.far = !sport && enh ? 560 : 720;
-    (this.floorMesh.material as THREE.MeshLambertMaterial).color.setHex(sport === 'basketball' ? 0x2a2f3a : 0x1b1d24);
+    fog.color.setHex(day ? 0xb9d2ec : bg);
+    fog.near = day ? 900 : (!sport && enh ? 90 : 260) * big; fog.far = day ? 2600 : (!sport && enh ? 560 : 720) * big;
+    (this.floorMesh.material as THREE.MeshLambertMaterial).color.setHex(sport === 'basketball' ? 0x2a2f3a : sport === 'football' ? 0x33402c : 0x1b1d24);
 
-    const box = (w: number, h: number, d: number, x: number, y: number, z: number, color: number, phong = false) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), phong ? new THREE.MeshPhongMaterial({ color, shininess: 20 }) : new THREE.MeshLambertMaterial({ color }));
-      m.position.set(x, y, z); G.add(m); return m;
-    };
-    if (sport) this.buildSport(G, sport, box);
-    else this.buildEndStage(G, box);
+    if (sport) this.buildSport(G, sport, makeBox(G));
+    else this.buildEndStage(G);
     this.replace('stage', G);
   }
 
-  private buildEndStage(G: THREE.Group, box: BoxFn) {
-    const F = this.setup.front!.z, o = (z: number) => F + z, enh = this.enhanced;
+  private buildEndStage(G: THREE.Group) {
+    const s = this.setup.stageScale ?? 1, F = this.setup.front!.z, enh = this.enhanced;
+    // The stage is built at arena size around its front edge (local z = 0, +z toward the crowd)
+    // and scaled as one piece, so a stadium stage keeps the same proportions as an arena stage.
+    const S = new THREE.Group();
+    S.position.set(0, 0, F); S.scale.setScalar(s); G.add(S);
+    const box = makeBox(S), o = (z: number) => z;
     const tex = stageScreenTexture();
     const screen = (w: number, h: number, x: number, y: number, z: number, ry: number) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, color: enh ? 0xb8b8b8 : 0xffffff, side: THREE.DoubleSide }));
-      m.position.set(x, y, z); m.rotation.y = ry; G.add(m);
+      m.position.set(x, y, z); m.rotation.y = ry; S.add(m);
     };
+    // Performers stay life-size, so they are placed in world space on the scaled stage deck.
     const person = (x: number, z: number, y0: number, color: number) => {
+      const wx = x * s, wy = y0 * s, wz = F + z * s;
       const b = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.7, 4.4, 12), new THREE.MeshPhongMaterial({ color }));
-      b.position.set(x, y0 + 2.2, z); G.add(b);
+      b.position.set(wx, wy + 2.2, wz); G.add(b);
       const h = new THREE.Mesh(new THREE.SphereGeometry(0.6, 14, 10), new THREE.MeshPhongMaterial({ color: 0xd9b38c }));
-      h.position.set(x, y0 + 5, z); G.add(h);
+      h.position.set(wx, wy + 5, wz); G.add(h);
     };
     const beam = (x: number, z: number, top: number, color: number) => {
       const hgt = top - 6;
       const cone = new THREE.Mesh(new THREE.ConeGeometry(6, hgt, 24, 1, true), additive(color, 0.09));
-      cone.position.set(x, 6 + hgt / 2, z); G.add(cone);
+      cone.position.set(x, 6 + hgt / 2, z); S.add(cone);
       const pool = new THREE.Mesh(new THREE.CircleGeometry(6, 28), additive(color, 0.28));
-      pool.rotation.x = -Math.PI / 2; pool.position.set(x, 6.06, z); G.add(pool);
-      const sl = new THREE.SpotLight(color, 1.3 * PI, 90, 0.38, 0.6, 0);
-      sl.position.set(x, top, z); sl.target.position.set(x, 6, z); G.add(sl, sl.target);
+      pool.rotation.x = -Math.PI / 2; pool.position.set(x, 6.06, z); S.add(pool);
+      const sl = new THREE.SpotLight(color, 1.3 * PI, 90 * s, 0.38, 0.6, 0);
+      sl.position.set(x, top, z); sl.target.position.set(x, 6, z); S.add(sl, sl.target);
     };
     const warm = 0xffd9a0, cool = 0x9fd0ff, pink = 0xff8fb0;
     box(56, 6, 26, 0, 3, o(-13), 0x26252c, true);
-    box(56, 0.4, 0.4, 0, 6.1, F, 0xf5b841);
+    box(56, 0.4, 0.4, 0, 6.1, 0, 0xf5b841);
     box(14, 3, 9, 0, 7.5, o(-20), 0x1e1d24, true);
     box(60, 4, 1, 0, 2, o(2.5), 0x2a2a31);
     screen(50, 26, 0, 23, o(-25), 0);
@@ -210,30 +218,66 @@ export class VenueScene {
     box(62, 1.2, 1.2, 0, 44, o(-1), 0x3a3a42); box(62, 1.2, 1.2, 0, 44, o(-23), 0x3a3a42);
     box(1.2, 1.2, 22, -31, 44, o(-12), 0x3a3a42); box(1.2, 1.2, 22, 31, 44, o(-12), 0x3a3a42);
     ([[-22, warm], [-11, cool], [0, pink], [11, cool], [22, warm]] as const).forEach(([x, c]) => beam(x, o(-11), 44, c));
-    person(-13, o(-8), 6, 0x2b2b35); person(0, o(-4), 6, 0x3a2230); person(13, o(-8), 6, 0x2b2b35); person(0, o(-20), 9, 0x22222a);
+    person(-13, -8, 6, 0x2b2b35); person(0, -4, 6, 0x3a2230); person(13, -8, 6, 0x2b2b35); person(0, -20, 9, 0x22222a);
     const wash = new THREE.DirectionalLight(0xffe6c8, 0.55 * PI);
-    wash.position.set(0, 40, 30); wash.target.position.set(0, 6, F - 12); G.add(wash, wash.target);
+    wash.position.set(0, 40, 30); wash.target.position.set(0, 6, -12); S.add(wash, wash.target);
 
     if (!enh) return;
     // curved line-array speaker hangs
     for (const sd of [-1, 1]) for (let i = 0; i < 10; i++) {
-      const m = box(4.4, 1.55, 3.8, sd * 31, 47 - i * 1.62, F + 1 + i * 0.18, 0x15161b); m.rotation.x = i * 0.035;
+      const m = box(4.4, 1.55, 3.8, sd * 31, 47 - i * 1.62, 1 + i * 0.18, 0x15161b); m.rotation.x = i * 0.035;
     }
     // LED edge strips on the stage and drum riser
     const led = (w: number, x: number, y: number, z: number, c: number) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.35, 0.35), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); G.add(m);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.35, 0.35), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); S.add(m);
     };
-    led(56, 0, 5.6, F + 0.2, 0x3ad7ff); led(14, 0, 9.1, F - 15.4, 0xff3aa8); led(56, 0, 0.3, F + 0.3, 0x7a5cff);
+    led(56, 0, 5.6, 0.2, 0x3ad7ff); led(14, 0, 9.1, -15.4, 0xff3aa8); led(56, 0, 0.3, 0.3, 0x7a5cff);
     // moving-head beams sweeping into the haze
     const cols = [0xff4fb0, 0x46c8ff, 0xffffff, 0x9b6bff];
     for (let i = 0; i < 12; i++) {
       const x = -28 + i * 5.1, side = i < 6 ? -1 : 1;
-      beamFrom(G, [x, 44, F - 4], [x + side * (30 + i * 4), 6, F + 60 + ((i * 37) % 40)], cols[i % 4], 2.4, 0.05);
+      beamFrom(S, [x, 44, -4], [x + side * (30 + i * 4), 6, 60 + ((i * 37) % 40)], cols[i % 4], 2.4, 0.05);
     }
-    for (let i = 0; i < 6; i++) beamFrom(G, [-25 + i * 10, 2, F - 22], [-60 + i * 24, 120, F - 60], cols[(i + 1) % 4], 3, 0.04);
+    for (let i = 0; i < 6; i++) beamFrom(S, [-25 + i * 10, 2, -22], [-60 + i * 24, 120, -60], cols[(i + 1) % 4], 3, 0.04);
   }
 
-  private buildSport(G: THREE.Group, sport: 'basketball' | 'hockey', box: BoxFn) {
+  private buildFootball(G: THREE.Group, box: BoxFn) {
+    const enh = this.enhanced, upper = this.venue.levels.upper;
+    // Field 160 x 360 ft: sidelines at x = ±80, goal lines at z = ±150, end lines at z = ±180.
+    const tex = surfaceTexture('football');
+    const field = new THREE.Mesh(new THREE.PlaneGeometry(160, 360), enh ? new THREE.MeshLambertMaterial({ map: tex }) : new THREE.MeshBasicMaterial({ map: tex }));
+    field.rotation.x = -Math.PI / 2; field.position.y = 0.06; G.add(field);
+    const gold = 0xf2c230;
+    for (const sg of [-1, 1]) { // goal posts at the back of each end zone
+      const z = sg * 180 + sg * 0.6;
+      box(0.7, 10, 0.7, 0, 5, z, gold); box(18.5, 0.6, 0.6, 0, 10, z, gold);
+      box(0.4, 35, 0.4, -9.25, 27.5, z, gold); box(0.4, 35, 0.4, 9.25, 27.5, z, gold);
+    }
+    for (const sg of [-1, 1]) { box(3, 2, 110, sg * 92, 1, 0, 0x3a3f4a); box(1, 0.4, 300, sg * 85, 0.2, 0, 0xe9edf2); } // team benches, sideline apron
+    const player = (x: number, z: number, col: number) => {
+      if (enh) {
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.6, 5, 12), new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 }));
+        b.position.set(x, 3.2, z); G.add(b);
+        const h = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), new THREE.MeshStandardMaterial({ color: 0xd9dde4, roughness: 0.4 }));
+        h.position.set(x, 6.2, z); G.add(h);
+      } else { box(1.6, 5, 1.1, x, 3.2, z, col); box(1, 1, 1, x, 6.2, z, 0xd9dde4); }
+    };
+    [[-12, -40], [-6, -40], [0, -40], [6, -40], [12, -40], [-24, -39], [24, -39], [0, -30], [-16, -28], [16, -28], [0, -22]].forEach(([x, z]) => player(x, z, 0x9b1c2c));
+    [[-12, -47], [-6, -47], [0, -47], [6, -47], [-20, -52], [0, -56], [20, -52], [-30, -60], [30, -60], [-8, -66], [8, -70]].forEach(([x, z]) => player(x, z, 0x6d7380));
+    // end-zone video boards on top of the stands
+    const sb = scoreboardTexture(), top = upper.y0 + (upper.rows - 1) * upper.rise;
+    for (const sg of [-1, 1]) {
+      const z = sg * (upper.rz1 + 3), y = top + 30;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(100, 44), new THREE.MeshBasicMaterial({ map: sb }));
+      face.position.set(0, y, z); face.rotation.y = sg < 0 ? 0 : Math.PI; G.add(face);
+      box(104, 48, 3, 0, y, z + sg * 2, 0x101219);
+    }
+    const sun = new THREE.DirectionalLight(0xfff1d8, 1.15 * PI); sun.position.set(-260, 340, 140); G.add(sun, sun.target);
+    const fill = new THREE.DirectionalLight(0xcfe0ff, 0.25 * PI); fill.position.set(200, 160, -200); G.add(fill, fill.target);
+  }
+
+  private buildSport(G: THREE.Group, sport: Sport, box: BoxFn) {
+    if (sport === 'football') { this.buildFootball(G, box); return; }
     const L = this.venue.levels.lower, hockey = sport === 'hockey', enh = this.enhanced;
     const tex = surfaceTexture(sport);
     if (hockey) {
@@ -304,7 +348,7 @@ export class VenueScene {
   /** Enhanced-only venue detail: individual seats, railings, glass, suites, LED ribbon, aisle lights, roof. */
   private buildDetail() {
     if (!this.enhanced) { this.replace('detail', null); return; }
-    const G = new THREE.Group(), sport = !!this.setup.sport, rings = ringsOf(this.venue.levels);
+    const G = new THREE.Group(), sport = !!this.setup.sport, rings = ringsOf(this.venue.levels), open = !!this.venue.openAir;
     const Lw = rings[0], Up = rings[rings.length - 1], lowerTop = topOf(Lw), dmy = new THREE.Object3D();
 
     const slots: [number, number, number, number][] = [];
@@ -336,11 +380,13 @@ export class VenueScene {
     const metal = new THREE.MeshStandardMaterial({ color: 0xaab3c2, roughness: 0.3, metalness: 0.85, side: THREE.DoubleSide });
     const glass = new THREE.MeshBasicMaterial({ color: 0xa9c4e0, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide });
     G.add(ringBand(Lw, 0, Lw.y0 - 0.05, Lw.y0 + 0.2, metal));
-    G.add(ringBand(Lw, 1, lowerTop, lowerTop + 2.8, glass), ringBand(Lw, 1, lowerTop + 2.8, lowerTop + 3, metal));
+    if (!open) G.add(ringBand(Lw, 1, lowerTop, lowerTop + 2.8, glass));
+    G.add(ringBand(Lw, 1, lowerTop + 2.8, lowerTop + 3, metal));
     const suiteM = new THREE.MeshBasicMaterial({ map: suiteTexture(), side: THREE.DoubleSide });
     rings.slice(1).forEach((R, i) => {
       const prevTop = topOf(rings[i]);
-      G.add(ringBand(R, 0, R.y0 - 0.2, R.y0 + 2.7, glass), ringBand(R, 0, R.y0 + 2.7, R.y0 + 2.9, metal));
+      if (!open) G.add(ringBand(R, 0, R.y0 - 0.2, R.y0 + 2.7, glass));
+      G.add(ringBand(R, 0, R.y0 + 2.7, R.y0 + 2.9, metal));
       const suiteTop = Math.min(prevTop + 11, R.y0 - (R === Up ? 5.5 : 1));
       if (suiteTop - (prevTop + 4) > 2) G.add(ringBand(R, 0, prevTop + 4, suiteTop, suiteM, 20, 0.994));
     });
@@ -358,14 +404,16 @@ export class VenueScene {
     steps.forEach(([x, y, z], i) => { dmy.position.set(x, y, z); dmy.rotation.set(0, 0, 0); dmy.updateMatrix(); sl.setMatrixAt(i, dmy.matrix); });
     G.add(sl);
 
-    const trussM = new THREE.MeshStandardMaterial({ color: 0x2b2d35, roughness: 0.7, metalness: 0.5 }), cy = this.venue.ceiling - 8;
-    for (let x = -120; x <= 120; x += 40) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3, 400), trussM); b.position.set(x, cy, 0); G.add(b); }
-    for (let z = -180; z <= 180; z += 45) { const b = new THREE.Mesh(new THREE.BoxGeometry(300, 3, 2.2), trussM); b.position.set(0, cy, z); G.add(b); }
-    const fixtures: [number, number][] = [];
-    for (let x = -100; x <= 100; x += 20) for (let z = -140; z <= 140; z += 20) fixtures.push([x, z]);
-    const hl = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.3, 1.3, 0.5, 14), new THREE.MeshBasicMaterial({ color: sport ? 0xfff4e2 : 0x24242c }), fixtures.length);
-    fixtures.forEach(([x, z], i) => { dmy.position.set(x, cy - 2, z); dmy.rotation.set(0, 0, 0); dmy.updateMatrix(); hl.setMatrixAt(i, dmy.matrix); });
-    G.add(hl);
+    if (!open) { // roof rig
+      const trussM = new THREE.MeshStandardMaterial({ color: 0x2b2d35, roughness: 0.7, metalness: 0.5 }), cy = this.venue.ceiling - 8;
+      for (let x = -120; x <= 120; x += 40) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3, 400), trussM); b.position.set(x, cy, 0); G.add(b); }
+      for (let z = -180; z <= 180; z += 45) { const b = new THREE.Mesh(new THREE.BoxGeometry(300, 3, 2.2), trussM); b.position.set(0, cy, z); G.add(b); }
+      const fixtures: [number, number][] = [];
+      for (let x = -100; x <= 100; x += 20) for (let z = -140; z <= 140; z += 20) fixtures.push([x, z]);
+      const hl = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.3, 1.3, 0.5, 14), new THREE.MeshBasicMaterial({ color: sport ? 0xfff4e2 : 0x24242c }), fixtures.length);
+      fixtures.forEach(([x, z], i) => { dmy.position.set(x, cy - 2, z); dmy.rotation.set(0, 0, 0); dmy.updateMatrix(); hl.setMatrixAt(i, dmy.matrix); });
+      G.add(hl);
+    }
     this.replace('detail', G);
   }
 
@@ -425,6 +473,11 @@ export class VenueScene {
 }
 
 type BoxFn = (w: number, h: number, d: number, x: number, y: number, z: number, color: number, phong?: boolean) => THREE.Mesh;
+
+const makeBox = (G: THREE.Group): BoxFn => (w, h, d, x, y, z, color, phong = false) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), phong ? new THREE.MeshPhongMaterial({ color, shininess: 20 }) : new THREE.MeshLambertMaterial({ color }));
+  m.position.set(x, y, z); G.add(m); return m;
+};
 
 const additive = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });

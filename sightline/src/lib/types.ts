@@ -1,8 +1,8 @@
 // Shared types for venues, setups, sections and seats.
 // Units are feet. The stage end of every venue is north (-z); +x is east.
 
-export type SetupId = 'end' | 'basketball' | 'hockey';
-export type Sport = 'basketball' | 'hockey';
+export type SetupId = 'end' | 'basketball' | 'hockey' | 'football';
+export type Sport = 'basketball' | 'hockey' | 'football';
 export type LevelKey = 'lower' | 'middle' | 'upper';
 export type PickLetter = 'A' | 'B' | 'C' | 'D';
 
@@ -49,6 +49,9 @@ export interface Setup {
   floor: FloorSection[];
   note: string;
   priceScale?: number;     // 1 = NHL/NBA-level sample prices
+  stageScale?: number;     // end stage: stage size relative to an arena stage (stadium stages are larger)
+  range?: { near: number; far: number }; // distances (ft) that score 100 and 0 on the distance part of the score
+  daylight?: boolean;      // day game in an open-air stadium: bright sky and sun
 }
 
 export interface VenueEvent {
@@ -68,7 +71,9 @@ export interface Venue {
   name: string;
   city: string;
   state: string;
-  ceiling: number;
+  ceiling: number;         // roof height in an arena; rim height in an open-air stadium
+  openAir?: boolean;       // no roof: sky, sun and no ceiling rig
+  scheduleAsOf?: string;   // YYYY-MM-DD the bundled event list was taken; defaults to the site-wide snapshot date
   seatColors: number[];    // approximate seat colors, used by the enhanced view
   levels: Levels;
   setups: Partial<Record<SetupId, Setup>>;

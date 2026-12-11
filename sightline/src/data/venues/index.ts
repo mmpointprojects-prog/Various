@@ -24,8 +24,9 @@ import { lenovo } from './lenovo.ts';
 import { capitalOne } from './capital-one.ts';
 import { kaseya } from './kaseya.ts';
 import { kia } from './kia.ts';
+import { raymondJames } from './raymond-james.ts';
 import { vystar } from './vystar.ts';
 
 /** Venues in display order. Event lists are snapshots of public schedules taken 2026-11-18 (Chase Center: 2026-11-21; wave 1 West and wave 2 South/Mid-Atlantic arenas: 2026-11-25). */
-export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne];
+export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne, raymondJames];
 export const SCHEDULE_AS_OF = '2026-11-18';
