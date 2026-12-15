@@ -62,6 +62,8 @@ export function numAt(L: Level, thetaDeg: number) {
 export const ringsOf = (levels: Levels): Level[] => (levels.middle ? [levels.lower, levels.middle, levels.upper] : [levels.lower, levels.upper]);
 /** Section id for a number on a ring ('C' + 12 for prefixed club rings). */
 export const secId = (L: Level, num: number) => (L.ids ? L.ids[num] : (L.prefix ?? '') + num);
+/** Filler sections (ids like '100x3') stand in for the open stage end of a horseshoe ring: always closed, never labeled. */
+export const isFiller = (id: string) => /x\d+$/.test(id);
 /** Height of a ring's top tread. */
 export const topOf = (L: Level) => L.y0 + (L.rows - 1) * L.rise;
 

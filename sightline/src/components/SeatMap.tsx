@@ -1,6 +1,6 @@
 'use client';
 
-import { rad, ringPt, seatPos, secTitle } from '@/lib/geometry.ts';
+import { isFiller, rad, ringPt, seatPos, secTitle } from '@/lib/geometry.ts';
 import type { Level, Pick, PickLetter, Section, Setup, Venue } from '@/lib/types.ts';
 import { PICK_COLOR } from './colors.ts';
 
@@ -44,7 +44,7 @@ export function SeatMap({ venue, setup, sections, picks, onToggle }: Props) {
       {sections.map((s) => {
         const L = picked.get(s.id);
         const d = s.kind === 'floor' ? `M${s.x0} ${s.z0} H${s.x1} V${s.z1} H${s.x0} Z` : sectorPath(s.level, s.a0, s.a1);
-        const name = secTitle(s) + (s.blocked ? ', closed for this setup' : L ? `, selected as seat ${L}` : '');
+        const name = s.kind !== 'floor' && isFiller(s.id) ? 'No seats (open stage end)' : secTitle(s) + (s.blocked ? ', closed for this setup' : L ? `, selected as seat ${L}` : '');
         return (
           <path
             key={s.id}
@@ -66,6 +66,7 @@ export function SeatMap({ venue, setup, sections, picks, onToggle }: Props) {
         let lx: number, ly: number;
         if (s.kind === 'floor') { lx = (s.x0 + s.x1) / 2; ly = (s.z0 + s.z1) / 2; }
         else { const p = ringPt(s.level, picked.has(s.id) ? 0.14 : 0.5, rad(s.c)); lx = p[0]; ly = p[1]; }
+        if (s.kind !== 'floor' && isFiller(s.id)) return null;
         return <text key={'l' + s.id} x={lx.toFixed(1)} y={ly.toFixed(1)} className={`lbl${s.blocked ? ' dim' : ''}`}>{s.kind === 'floor' ? s.short : s.id}</text>;
       })}
       <Surface setup={setup} lower={Lw} />

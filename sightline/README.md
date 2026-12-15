@@ -75,6 +75,7 @@ Seats are spaced by distance around the bowl, so end and sideline sections come 
 1. Copy one of the files in `src/data/venues/` and fill in the levels, setups, default seats and events.
    `shared.ts` has the end-stage, basketball and hockey setups and common floor layouts.
 2. Add it to `src/data/venues/index.ts`.
+   For irregular numbering, give the ring an `ids` list (first = 0, centerNum = the index at the stage end). Ids ending in `x<n>` (for example `100x3`) are filler for the open stage end of a horseshoe ring: keep them closed; the map leaves them unlabeled.
 3. Run `npm test`. It checks that closed sections exist, default seats are open and in range, floor sections
    fit inside the bowl, and event setups exist.
 4. Run `npm run seed:sql` if the database is in use.
@@ -83,7 +84,7 @@ Seats are spaced by distance around the bowl, so end and sideline sections come 
 
 `supabase/migrations/20261119000000_init.sql` creates `venues`, `levels`, `setups`, `floor_sections` and `events`,
 all readable by the public and not writable from the browser (row level security). `supabase/seed.sql` loads the
-the venues and their events, and can be run again safely to update them. `20261211000000_stadium_support.sql` adds the football setup and the open-air and scale columns.
+the venues and their events, and can be run again safely to update them. `20261211000000_stadium_support.sql` adds the football setup and the open-air and scale columns. `20261215000000_section_ids.sql` adds `section_ids` for rings with irregular numbering.
 
 The Supabase project isn't created yet: the account's organization is at its free-tier limit of two active
 projects.
