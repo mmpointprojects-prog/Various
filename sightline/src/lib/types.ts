@@ -1,8 +1,8 @@
 // Shared types for venues, setups, sections and seats.
 // Units are feet. The stage end of every venue is north (-z); +x is east.
 
-export type SetupId = 'end' | 'basketball' | 'hockey' | 'football';
-export type Sport = 'basketball' | 'hockey' | 'football';
+export type SetupId = 'end' | 'basketball' | 'hockey' | 'football' | 'soccer' | 'baseball';
+export type Sport = 'basketball' | 'hockey' | 'football' | 'soccer' | 'baseball';
 export type LevelKey = 'lower' | 'middle' | 'upper';
 export type PickLetter = 'A' | 'B' | 'C' | 'D';
 
@@ -102,7 +102,7 @@ export interface Pick { L: PickLetter; sec: string; row: number; yaw: number; pi
 export interface SeatMetrics {
   d: number;               // feet to the stage front (concerts) or center (sports)
   ang: number;             // degrees off the stage axis (concerts) or off the sideline (sports)
-  view?: 'Sideline' | 'Corner' | 'End';
+  view?: 'Sideline' | 'Corner' | 'End' | 'Behind home' | 'Infield' | 'Outfield';
   eye: number;             // eye height in feet
   score: number;           // 0-100 sightline score
   price: number;           // sample price in USD

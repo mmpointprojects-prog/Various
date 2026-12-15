@@ -98,6 +98,31 @@ function Surface({ setup, lower }: { setup: Setup; lower: Level }) {
       </g>
     );
   }
+  if (setup.sport === 'soccer') {
+    // 225 x 345 ft pitch, goals at z = ±172.5.
+    return (
+      <g pointerEvents="none">
+        <rect x="-112.5" y="-172.5" width="225" height="345" className="field" />
+        <line x1="-112.5" x2="112.5" y1="0" y2="0" className="field-l major" />
+        <circle r="30" fill="none" className="field-l" />
+        <rect x="-66" y="-172.5" width="132" height="54" fill="none" className="field-l" />
+        <rect x="-66" y="118.5" width="132" height="54" fill="none" className="field-l" />
+        <text x="0" y="-80" className="lbl field-t">PITCH</text>
+      </g>
+    );
+  }
+  if (setup.sport === 'baseball') {
+    // Home plate at z = 170; fence 330 ft down the lines, 400 ft to center.
+    const H = 170, pts: string[] = ['0,' + H];
+    for (let i = 0; i <= 24; i++) { const a = -Math.PI / 4 + (i / 24) * (Math.PI / 2), r = 330 + 70 * Math.cos(a * 2); pts.push(`${(Math.sin(a) * r).toFixed(1)},${(H - Math.cos(a) * r).toFixed(1)}`); }
+    return (
+      <g pointerEvents="none">
+        <polygon points={pts.join(' ')} className="field" />
+        <polygon points={`0,${H} 63.6,${H - 63.6} 0,${H - 127.3} -63.6,${H - 63.6}`} fill="none" className="field-l major" />
+        <text x="0" y={H - 230} className="lbl field-t">FIELD</text>
+      </g>
+    );
+  }
   if (setup.sport === 'football') {
     // 160 x 360 ft field: goal lines at z = ±150, a line every 5 yards (15 ft), end zones to ±180.
     return (

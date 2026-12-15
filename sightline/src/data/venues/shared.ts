@@ -93,3 +93,21 @@ export function stadiumFloor(): FloorSection[] {
   for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) out.push(fsec(r * 3 + c + 1, xs[c], xs[c + 1], zs[r], zs[r + 1], 28));
   return out;
 }
+
+// ---- Soccer: a 225 x 345 ft pitch (75 x 115 yd) on the same field as football, long axis north-south. ----
+export const soccerSetup = (note: string): Setup => ({
+  id: 'soccer', label: 'Soccer', sport: 'soccer', closed: [], floor: [], note, priceScale: 0.6,
+  range: { near: 60, far: 560 },
+  daylight: true,
+  target: { x: 0, y: 2, z: 0 },
+});
+
+// ---- Baseball: home plate at z = HOME_PLATE_Z (south), center field to the north, foul lines at ±45°. ----
+// Ballpark rings are wider and rounder than football rings so the outfield (330 ft lines, 400 ft center) fits inside.
+export const HOME_PLATE_Z = 170;
+export const baseballSetup = (note: string): Setup => ({
+  id: 'baseball', label: 'Baseball', sport: 'baseball', closed: [], floor: [], note,
+  range: { near: 60, far: 520 },
+  daylight: true,
+  target: { x: 0, y: 2, z: HOME_PLATE_Z - 90 },
+});

@@ -41,7 +41,8 @@ function concertMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
 }
 
 function sportMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
-  const p = seatPos(sec, row), football = setup.sport === 'football', hockey = setup.sport === 'hockey';
+  if (setup.sport === 'baseball') return baseballMetrics(sec, row, setup);
+  const p = seatPos(sec, row), football = setup.sport === 'football' || setup.sport === 'soccer', hockey = setup.sport === 'hockey';
   const d = Math.hypot(p.x, p.y - 2, p.z);
   const ang = deg(Math.atan2(Math.abs(p.z), Math.abs(p.x) + 0.001)); // 0 = center sideline, 90 = behind the goal, basket or end zone
   const [sideMax, cornerMax] = football ? [40, 66] : [30, 60]; // a football field is long, so "sideline" reaches farther along it
@@ -72,5 +73,28 @@ function sportMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
   }
   if (sec.kind === 'middle') notes.push('Mid-level view: high enough to read plays, still close to the action.');
   if (sec.kind === 'upper') notes.push(football ? 'Top deck. A broad view of plays developing; players look small, so you will lean on the video boards.' : 'High view of plays developing. Players look small; the scoreboard helps.');
+  return { d, ang, view, eye: p.y, score, price, value: (score / price) * 100, notes: notes.slice(0, 3), sport: true };
+}
+
+const HOME_Z = 170; // matches HOME_PLATE_Z in data/venues/shared.ts
+
+/** Baseball: distance to home plate, and the angle off the line from home plate straight back (0 = directly behind home). */
+function baseballMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
+  const p = seatPos(sec, row), dx = p.x, dz = p.z - HOME_Z;
+  const d = Math.hypot(dx, p.y - 2, dz);
+  const ang = deg(Math.atan2(Math.abs(dx), dz)); // 0 = behind home plate, 45 = down a foul line at first or third, 180 = dead center
+  const view = ang < 30 ? 'Behind home' : ang < 100 ? 'Infield' : 'Outfield';
+  const R = setup.range ?? { near: 60, far: 520 };
+  const dScore = clamp(1 - (d - R.near) / (R.far - R.near), 0, 1) * 100, aScore = 100 - Math.min(ang, 180) * 0.3;
+  const score = Math.round(clamp(0.6 * dScore + 0.4 * aScore, 0, 100));
+  const close = Math.cos(rad(Math.min(ang, 90)));
+  let price = sec.kind === 'floor' ? 150 : sec.kind === 'lower' ? 35 + 160 * close - row * 1.5 : sec.kind === 'middle' ? 40 + 90 * close - row * 1.2 : 18 + 40 * close - row * 0.5;
+  price = Math.max(15, Math.round(price / 5) * 5);
+  const notes: string[] = [];
+  if (view === 'Behind home') notes.push('Behind home plate. You see pitches, the strike zone and the whole field open up in front of you.');
+  if (view === 'Infield') notes.push('Along the infield. Close to the bases and the dugouts; foul balls come this way.');
+  if (view === 'Outfield') notes.push('Outfield seats. Great for home runs and the outfielders; the infield and pitches are far away.');
+  if (sec.kind === 'upper') notes.push('Upper deck. A full view of the field; players look small.');
+  if (sec.kind === 'lower' && row <= 4) notes.push('Front rows near the field. Watch for foul balls; netting may be in front of you.');
   return { d, ang, view, eye: p.y, score, price, value: (score / price) * 100, notes: notes.slice(0, 3), sport: true };
 }

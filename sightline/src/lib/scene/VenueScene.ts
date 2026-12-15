@@ -171,7 +171,7 @@ export class VenueScene {
     (scene.background as THREE.Color).setHex(bg);
     fog.color.setHex(day ? 0xb9d2ec : bg);
     fog.near = day ? 900 : (!sport && enh ? 90 : 260) * big; fog.far = day ? 2600 : (!sport && enh ? 560 : 720) * big;
-    (this.floorMesh.material as THREE.MeshLambertMaterial).color.setHex(sport === 'basketball' ? 0x2a2f3a : sport === 'football' ? 0x33402c : 0x1b1d24);
+    (this.floorMesh.material as THREE.MeshLambertMaterial).color.setHex(sport === 'basketball' ? 0x2a2f3a : sport === 'football' || sport === 'soccer' || sport === 'baseball' ? 0x33402c : 0x1b1d24);
 
     if (sport) this.buildSport(G, sport, makeBox(G));
     else this.buildEndStage(G);
@@ -241,6 +241,68 @@ export class VenueScene {
     for (let i = 0; i < 6; i++) beamFrom(S, [-25 + i * 10, 2, -22], [-60 + i * 24, 120, -60], cols[(i + 1) % 4], 3, 0.04);
   }
 
+  private sideBoards(G: THREE.Group, box: BoxFn, north: boolean, south: boolean) {
+    const upper = this.venue.levels.upper, sb = scoreboardTexture(), top = upper.y0 + (upper.rows - 1) * upper.rise;
+    for (const sg of [-1, 1]) {
+      if ((sg < 0 && !north) || (sg > 0 && !south)) continue;
+      const z = sg * (upper.rz1 + 3), y = top + 30;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(100, 44), new THREE.MeshBasicMaterial({ map: sb }));
+      face.position.set(0, y, z); face.rotation.y = sg < 0 ? 0 : Math.PI; G.add(face);
+      box(104, 48, 3, 0, y, z + sg * 2, 0x101219);
+    }
+    const sun = new THREE.DirectionalLight(0xfff1d8, 1.15 * PI); sun.position.set(-260, 340, 140); G.add(sun, sun.target);
+    const fill = new THREE.DirectionalLight(0xcfe0ff, 0.25 * PI); fill.position.set(200, 160, -200); G.add(fill, fill.target);
+  }
+
+  private figure(G: THREE.Group, box: BoxFn, x: number, z: number, col: number) {
+    if (this.enhanced) {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.6, 5, 12), new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 }));
+      b.position.set(x, 3.2, z); G.add(b);
+      const h = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), new THREE.MeshStandardMaterial({ color: 0xd9dde4, roughness: 0.4 }));
+      h.position.set(x, 6.2, z); G.add(h);
+    } else { box(1.6, 5, 1.1, x, 3.2, z, col); box(1, 1, 1, x, 6.2, z, 0xd9dde4); }
+  }
+
+  private buildSoccer(G: THREE.Group, box: BoxFn) {
+    // Pitch 225 x 345 ft, long axis north-south, goals at z = ±172.5.
+    const tex = surfaceTexture('soccer');
+    const field = new THREE.Mesh(new THREE.PlaneGeometry(225, 345), this.enhanced ? new THREE.MeshLambertMaterial({ map: tex }) : new THREE.MeshBasicMaterial({ map: tex }));
+    field.rotation.x = -Math.PI / 2; field.position.y = 0.06; G.add(field);
+    for (const sg of [-1, 1]) { // goals: 24 ft wide, 8 ft tall
+      const z = sg * 173.5;
+      box(0.5, 8, 0.5, -12, 4, z, 0xf4f6f2); box(0.5, 8, 0.5, 12, 4, z, 0xf4f6f2); box(24.5, 0.5, 0.5, 0, 8, z, 0xf4f6f2);
+    }
+    [[0, -40], [-40, -70], [40, -70], [-70, -110], [0, -120], [70, -110], [0, -168]].forEach(([x, z]) => this.figure(G, box, x, z, 0x9b1c2c));
+    [[10, 30], [-45, 60], [45, 60], [-80, 100], [0, 110], [80, 100], [0, 168]].forEach(([x, z]) => this.figure(G, box, x, z, 0x6d7380));
+    this.sideBoards(G, box, true, true);
+  }
+
+  private buildBaseball(G: THREE.Group, box: BoxFn) {
+    // Home plate at z = 170, center field north. Foul lines at ±45° off the line to center; fence 330 ft down the lines, 400 ft to center.
+    const H = 170, enh = this.enhanced;
+    const mat = (c: number) => (enh ? new THREE.MeshLambertMaterial({ color: c }) : new THREE.MeshBasicMaterial({ color: c }));
+    const flat = (geo: THREE.BufferGeometry, c: number, y: number, x = 0, z = H) => { const m = new THREE.Mesh(geo, mat(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); G.add(m); return m; };
+    // Outfield grass: a fan from home plate (Shape built in plan view, then laid flat).
+    const fan = new THREE.Shape(); fan.moveTo(0, 0);
+    for (let i = 0; i <= 24; i++) { const a = -Math.PI / 4 + (i / 24) * (Math.PI / 2), r = 330 + 70 * Math.cos((a * 2)); fan.lineTo(Math.sin(a) * r, Math.cos(a) * r); }
+    fan.lineTo(0, 0);
+    flat(new THREE.ShapeGeometry(fan), 0x438c4d, 0.05);
+    flat(new THREE.CircleGeometry(95, 40), 0xa8784f, 0.08, 0, H - 60.5); // infield dirt around the mound
+    const grass = new THREE.Mesh(new THREE.PlaneGeometry(82, 82), mat(0x4a9354)); // infield grass inside the base paths
+    grass.rotation.x = -Math.PI / 2; grass.rotation.z = Math.PI / 4; grass.position.set(0, 0.1, H - 63.6); G.add(grass);
+    flat(new THREE.CircleGeometry(9, 24), 0xb3825a, 0.12, 0, H - 60.5); // mound
+    flat(new THREE.CircleGeometry(13, 24), 0xa8784f, 0.12, 0, H); // home plate circle
+    for (const [x, z] of [[63.6, H - 63.6], [0, H - 127.3], [-63.6, H - 63.6], [0, H]]) box(1.5, 0.3, 1.5, x, 0.25, z, 0xf4f6f2); // bases and plate
+    for (const sg of [-1, 1]) { // foul lines and poles
+      const L = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.1, 330), mat(0xf4f6f2));
+      L.position.set(sg * 116.7, 0.15, H - 116.7); L.rotation.y = sg * Math.PI / 4; G.add(L);
+      box(0.8, 60, 0.8, sg * 233.3, 30, H - 233.3, 0xf2c230);
+    }
+    [[0, H - 60.5], [0, H + 3], [0, H - 2.5], [60, H - 70], [25, H - 115], [-25, H - 115], [-60, H - 70], [-160, H - 230], [0, H - 300], [160, H - 230]]
+      .forEach(([x, z], i) => this.figure(G, box, x, z, i === 1 ? 0x6d7380 : 0x9b1c2c));
+    this.sideBoards(G, box, true, false);
+  }
+
   private buildFootball(G: THREE.Group, box: BoxFn) {
     const enh = this.enhanced, upper = this.venue.levels.upper;
     // Field 160 x 360 ft: sidelines at x = ±80, goal lines at z = ±150, end lines at z = ±180.
@@ -278,6 +340,8 @@ export class VenueScene {
 
   private buildSport(G: THREE.Group, sport: Sport, box: BoxFn) {
     if (sport === 'football') { this.buildFootball(G, box); return; }
+    if (sport === 'soccer') { this.buildSoccer(G, box); return; }
+    if (sport === 'baseball') { this.buildBaseball(G, box); return; }
     const L = this.venue.levels.lower, hockey = sport === 'hockey', enh = this.enhanced;
     const tex = surfaceTexture(sport);
     if (hockey) {

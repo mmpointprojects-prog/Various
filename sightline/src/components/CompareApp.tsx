@@ -15,7 +15,7 @@ interface Props {
   asOf: string;
 }
 
-const SETUP_ORDER: SetupId[] = ['end', 'football', 'basketball', 'hockey'];
+const SETUP_ORDER: SetupId[] = ['end', 'football', 'soccer', 'baseball', 'basketball', 'hockey'];
 const storageKey = (venueId: string) => `sightline:${venueId}`;
 
 function defaultsFor(venue: Venue, setupId: SetupId): Pick[] {
@@ -23,7 +23,7 @@ function defaultsFor(venue: Venue, setupId: SetupId): Pick[] {
 }
 
 function surfaceWord(setup: Setup) {
-  return setup.sport === 'football' ? 'field' : setup.sport === 'hockey' ? 'ice' : setup.sport ? 'court' : 'stage';
+  return setup.sport === 'football' || setup.sport === 'soccer' || setup.sport === 'baseball' ? 'field' : setup.sport === 'hockey' ? 'ice' : setup.sport ? 'court' : 'stage';
 }
 
 function fmtDate(iso: string) {

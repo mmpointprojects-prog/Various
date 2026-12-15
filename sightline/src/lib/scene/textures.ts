@@ -52,7 +52,21 @@ export const ribbonTexture = (sport: boolean) => canvasTexture(1024, 32, (g, w, 
   for (let x = 20; x < w; x += 340) g.fillText(sport ? 'DEFENSE  ·  MAKE SOME NOISE' : 'ENJOY THE SHOW  ·  SIGHTLINE', x, 23);
 }, true);
 
-export function surfaceTexture(kind: 'hockey' | 'basketball' | 'football') {
+export function surfaceTexture(kind: 'hockey' | 'basketball' | 'football' | 'soccer') {
+  if (kind === 'soccer') return canvasTexture(450, 690, (g, w, h) => {
+    const k = 2; // 2 px per foot: pitch 225 x 345 ft
+    for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? '#3f8a49' : '#468f50'; g.fillRect(0, (i * h) / 12, w, h / 12 + 1); }
+    g.strokeStyle = '#f4f6f2'; g.lineWidth = 3;
+    g.strokeRect(2, 2, w - 4, h - 4);
+    g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+    g.beginPath(); g.arc(w / 2, h / 2, 30 * k, 0, 7); g.stroke();
+    for (const end of [0, 1]) {
+      const y = end ? h : 0, dir = end ? -1 : 1;
+      g.strokeRect(w / 2 - 66 * k, end ? y - 54 * k : y, 132 * k, 54 * k); // penalty area
+      g.strokeRect(w / 2 - 30 * k, end ? y - 18 * k : y, 60 * k, 18 * k); // goal area
+      g.beginPath(); g.arc(w / 2, y + dir * 36 * k, 30 * k, end ? Math.PI + 0.93 : 0.93, end ? Math.PI * 2 - 0.93 : Math.PI - 0.93); g.stroke();
+    }
+  });
   if (kind === 'football') return canvasTexture(640, 1440, (g, w, h) => {
     const k = 4; // 4 px per foot: 160 x 360 ft, goal lines 30 ft in from each end
     for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? '#3f8a49' : '#468f50'; g.fillRect(0, i * 15 * k, w, 15 * k); } // mowing stripes, 5 yd each
