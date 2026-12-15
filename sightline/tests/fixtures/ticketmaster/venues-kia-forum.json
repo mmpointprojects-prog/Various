@@ -1,0 +1,36 @@
+{
+ "_embedded": {
+  "venues": [
+   {
+    "id": "KovZpZAFnIEA",
+    "name": "Kia Forum",
+    "city": {
+     "name": "Inglewood"
+    },
+    "state": {
+     "stateCode": "CA"
+    }
+   },
+   {
+    "id": "KovZ917ACXX",
+    "name": "Forum Club",
+    "city": {
+     "name": "Inglewood"
+    },
+    "state": {
+     "stateCode": "CA"
+    }
+   },
+   {
+    "id": "KovZ917AZZZ",
+    "name": "Kia Center",
+    "city": {
+     "name": "Orlando"
+    },
+    "state": {
+     "stateCode": "FL"
+    }
+   }
+  ]
+ }
+}

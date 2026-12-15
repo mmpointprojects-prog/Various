@@ -99,3 +99,17 @@ projects.
   only one source.
 - Raymond James Stadium: the 300 Level numbering (301–346) is inferred. Dirt events (Monster Jam, Supercross) and the Breakaway festival are not listed. Show times that sources disagree on are left blank.
 - Not affiliated with any venue, team or ticket seller. No logos are used.
+
+## Ticketmaster events
+
+`scripts/tm-sync.ts` fills each venue's event list from the Ticketmaster Discovery API (free key from developer.ticketmaster.com).
+
+1. Put the key in `.env.local` as `TICKETMASTER_API_KEY=...` (git ignores that file; never commit the key).
+2. `npm run tm:match` finds each venue's Ticketmaster id and saves it in `src/data/ticketmaster-venues.json`.
+   Venues it can't match are listed; set their `tmId` by hand with `"how": "manual"` (or leave them if Ticketmaster doesn't sell them, e.g. AXS venues).
+3. `npm run tm:sync` pulls upcoming events into `src/data/events-ticketmaster.json`, which the site uses in place of the hand-made snapshots.
+   With `SUPABASE_SERVICE_ROLE_KEY` (and the Supabase URL) set, it also writes them to the `events` table (migration `20261215010000_ticketmaster_events.sql`).
+   Run it daily. One full run uses about one call per venue; the free key allows 5,000 a day.
+
+Parking, suites and other add-ons, cancelled and past events, duplicates, and events no setup can show (monster trucks, rodeo, ice shows) are left out. Concerts and comedy use the end-stage setup.
+Test without a key: `node --experimental-strip-types scripts/tm-sync.ts --fixtures tests/fixtures/ticketmaster --only kia-forum,chase-center` (then reset the two JSON files).

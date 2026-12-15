@@ -223,7 +223,8 @@ export function CompareApp({ venue, events, eventsSource, asOf }: Props) {
               <strong>{fmtDate(event.date)}{event.time ? ', ' + event.time : ''}</strong>
               <span>{event.type}</span>
               <span>{venue.setups[event.setup]?.label} setup{event.type === 'Concert' ? ' (assumed; check the show’s seating chart)' : ''}</span>
-              {!event.confirmed && <span className="ev-warn">Date from one source. Confirm before buying.</span>}
+              {!event.confirmed && <span className="ev-warn">{event.source === 'ticketmaster' ? 'Postponed or rescheduled. Check the date before buying.' : 'Date from one source. Confirm before buying.'}</span>}
+              {event.url && <a className="ev-buy" href={event.url} target="_blank" rel="noopener noreferrer sponsored">Tickets on Ticketmaster</a>}
             </>
           ) : (
             <span>Pick an event to load its setup, or browse setups with the buttons above.</span>

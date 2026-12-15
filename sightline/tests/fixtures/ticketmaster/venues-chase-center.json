@@ -1,0 +1,16 @@
+{
+ "_embedded": {
+  "venues": [
+   {
+    "id": "KovZ917Ahkk",
+    "name": "Chase Center",
+    "city": {
+     "name": "San Francisco"
+    },
+    "state": {
+     "stateCode": "CA"
+    }
+   }
+  ]
+ }
+}

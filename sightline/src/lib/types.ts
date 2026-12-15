@@ -63,7 +63,9 @@ export interface VenueEvent {
   title: string;
   type: string;            // "NBA", "NHL", "ECHL", "Concert", "Comedy"
   setup: SetupId;
-  confirmed: boolean;      // false = only one public source lists it
+  confirmed: boolean;      // false = only one public source lists it, or the date moved
+  url?: string;            // ticket page (Ticketmaster events)
+  source?: 'ticketmaster'; // where the event came from; absent = hand-made snapshot
 }
 
 export interface DefaultPick { L: PickLetter; sec: string; row: number }

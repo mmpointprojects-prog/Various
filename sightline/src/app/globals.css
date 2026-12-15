@@ -52,6 +52,8 @@ h1{font-size:26px; line-height:1.1}
 .ev-info{margin:0; color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; min-width:0}
 .ev-info strong{color:var(--fg); font-weight:600}
 .ev-warn{font-size:11px; padding:1px 8px; border-radius:999px; border:1px solid var(--ok); color:var(--ok)}
+.ev-buy{font-size:12px; font-weight:600; padding:6px 12px; min-height:32px; display:inline-flex; align-items:center; border-radius:999px; background:var(--ink, #1b1d24); color:#fff; text-decoration:none}
+.ev-buy:hover{opacity:.88}
 .layout{display:grid; grid-template-columns:minmax(290px, 370px) minmax(0,1fr); gap:24px; align-items:start}
 .panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px}
 .mapcol{position:sticky; top:max(16px, env(safe-area-inset-top, 0px))}

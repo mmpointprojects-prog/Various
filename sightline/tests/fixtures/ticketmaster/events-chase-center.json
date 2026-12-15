@@ -1,0 +1,115 @@
+{
+ "_embedded": {
+  "events": [
+   {
+    "id": "C1",
+    "name": "Golden State Warriors vs. Boston Celtics",
+    "url": "https://www.ticketmaster.com/event/C1",
+    "dates": {
+     "start": {
+      "localDate": "2027-01-08",
+      "localTime": "19:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Sports"
+      },
+      "genre": {
+       "name": "Basketball"
+      },
+      "subGenre": {
+       "name": "NBA"
+      }
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "name": "Monster Jam",
+    "url": "https://www.ticketmaster.com/event/C2",
+    "dates": {
+     "start": {
+      "localDate": "2027-01-30",
+      "localTime": "19:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Sports"
+      },
+      "genre": {
+       "name": "Motorsports/Racing"
+      },
+      "subGenre": {
+       "name": "Monster Truck"
+      }
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "name": "San Jose Sharks vs. Kings",
+    "url": "https://www.ticketmaster.com/event/C3",
+    "dates": {
+     "start": {
+      "localDate": "2027-02-02",
+      "localTime": "19:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Sports"
+      },
+      "genre": {
+       "name": "Hockey"
+      },
+      "subGenre": {
+       "name": "NHL"
+      }
+     }
+    ]
+   },
+   {
+    "id": "C4",
+    "name": "Journey",
+    "url": "https://www.ticketmaster.com/event/C4",
+    "dates": {
+     "start": {
+      "localDate": "2027-02-10",
+      "localTime": "19:30:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "Rock"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "_embedded": {
+  "events": [
+   {
+    "id": "A1",
+    "name": "Tyla: World Tour",
+    "url": "https://www.ticketmaster.com/event/A1",
+    "dates": {
+     "start": {
+      "localDate": "2027-02-14",
+      "localTime": "20:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "R&B"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Tyla: World Tour",
+    "url": "https://www.ticketmaster.com/event/A2",
+    "dates": {
+     "start": {
+      "localDate": "2027-02-14",
+      "localTime": "20:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "R&B"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "Kia Forum Parking: Tyla",
+    "url": "https://www.ticketmaster.com/event/A3",
+    "dates": {
+     "start": {
+      "localDate": "2027-02-14",
+      "localTime": "18:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Miscellaneous"
+      },
+      "genre": {
+       "name": "Undefined"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A4",
+    "name": "Old Show",
+    "url": "https://www.ticketmaster.com/event/A4",
+    "dates": {
+     "start": {
+      "localDate": "2026-01-10",
+      "localTime": "20:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "Rock"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "Cancelled Band",
+    "url": "https://www.ticketmaster.com/event/A5",
+    "dates": {
+     "start": {
+      "localDate": "2027-03-01",
+      "localTime": "20:00:00"
+     },
+     "status": {
+      "code": "cancelled"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "Rock"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A6",
+    "name": "Disney On Ice",
+    "url": "https://www.ticketmaster.com/event/A6",
+    "dates": {
+     "start": {
+      "localDate": "2027-03-05",
+      "localTime": "19:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Family"
+      },
+      "genre": {
+       "name": "Ice Shows"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A7",
+    "name": "Comedy Night Live",
+    "url": "https://www.ticketmaster.com/event/A7",
+    "dates": {
+     "start": {
+      "localDate": "2027-01-20",
+      "localTime": "19:30:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Arts & Theatre"
+      },
+      "genre": {
+       "name": "Comedy"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A8",
+    "name": "Moved Concert",
+    "url": "https://www.ticketmaster.com/event/A8",
+    "dates": {
+     "start": {
+      "localDate": "2027-01-25",
+      "localTime": "20:00:00"
+     },
+     "status": {
+      "code": "rescheduled"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "Pop"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A9",
+    "name": "Time TBA Fest",
+    "url": "https://www.ticketmaster.com/event/A9",
+    "dates": {
+     "start": {
+      "localDate": "2027-04-02",
+      "timeTBA": true
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "Latin"
+      }
+     }
+    ]
+   },
+   {
+    "id": "A10",
+    "name": "Premium Seating - Tyla",
+    "url": "https://www.ticketmaster.com/event/A10",
+    "dates": {
+     "start": {
+      "localDate": "2027-02-14",
+      "localTime": "20:00:00"
+     },
+     "status": {
+      "code": "onsale"
+     }
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "name": "Music"
+      },
+      "genre": {
+       "name": "R&B"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

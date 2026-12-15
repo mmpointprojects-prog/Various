@@ -1,5 +1,6 @@
 import { SCHEDULE_AS_OF, VENUES } from '../data/venues/index.ts';
 import { getSupabase } from './supabase.ts';
+import tmFeed from '../data/events-ticketmaster.json' with { type: 'json' };
 import type { Venue, VenueEvent } from './types.ts';
 
 export const listVenues = (): Venue[] => VENUES;
@@ -17,14 +18,18 @@ export async function getEvents(venue: Venue, today = new Date()): Promise<Event
   if (sb) {
     const { data, error } = await sb
       .from('events')
-      .select('id, date:event_date, time:event_time, title, type:event_type, setup:setup_id, confirmed')
+      .select('id, date:event_date, time:event_time, title, type:event_type, setup:setup_id, confirmed, url:ticket_url, source')
       .eq('venue_id', venue.id)
       .gte('event_date', todayIso)
       .order('event_date');
     if (!error && data) return { events: data as VenueEvent[], source: 'database', asOf: todayIso };
   }
-  const events = venue.events.filter((e) => e.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date));
-  return { events, source: 'bundled', asOf: venue.scheduleAsOf ?? SCHEDULE_AS_OF };
+  // Bundled fallback: the last Ticketmaster sync for this venue when there is one, else the hand-made snapshot.
+  const feed = tmFeed as { asOf: string | null; events: Record<string, VenueEvent[]> };
+  const fromTm = feed.asOf ? feed.events[venue.id] : undefined;
+  const list = fromTm ?? venue.events;
+  const events = list.filter((e) => e.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date));
+  return { events, source: 'bundled', asOf: fromTm ? feed.asOf! : venue.scheduleAsOf ?? SCHEDULE_AS_OF };
 }
 
 export const formatDate = (iso: string) => {
