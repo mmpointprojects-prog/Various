@@ -59,7 +59,7 @@ export function numAt(L: Level, thetaDeg: number) {
 }
 
 /** The venue's rings from the floor up: lower, middle (if any), upper. */
-export const ringsOf = (levels: Levels): Level[] => (levels.middle ? [levels.lower, levels.middle, levels.upper] : [levels.lower, levels.upper]);
+export const ringsOf = (levels: Levels): Level[] => [levels.lower, levels.middle, levels.middle2, levels.upper].filter((L): L is Level => !!L);
 /** Section id for a number on a ring ('C' + 12 for prefixed club rings). */
 export const secId = (L: Level, num: number) => (L.ids ? L.ids[num] : (L.prefix ?? '') + num);
 /** Filler sections (ids like '100x3') stand in for the open stage end of a horseshoe ring: always closed, never labeled. */
@@ -73,7 +73,7 @@ export function sectionsFor(levels: Levels, setup: Setup): Section[] {
     const step = 360 / L.count;
     for (let i = 0; i < L.count; i++) {
       const num = numOf(L, i), c = thetaOf(L, num), id = secId(L, num);
-      out.push({ id, kind: L.key, level: L, c, a0: c - step / 2, a1: c + step / 2, blocked: setup.closed.includes(id) } satisfies BowlSection);
+      out.push({ id, kind: L.key, level: L, c, a0: c - step / 2, a1: c + step / 2, blocked: setup.closed.includes(id) || isFiller(id) } satisfies BowlSection);
     }
   }
   for (const f of setup.floor) out.push({ ...f, kind: 'floor', blocked: false });

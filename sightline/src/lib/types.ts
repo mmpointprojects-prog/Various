@@ -28,7 +28,8 @@ export interface Level {
 }
 
 /** Seating rings, inside out. `middle` is optional: a club level or second tier between lower and upper. */
-export interface Levels { lower: Level; middle?: Level; upper: Level }
+/** Rings inside out. middle2 is a second mid tier (amphitheaters with four seated tiers); its key stays 'middle'. */
+export interface Levels { lower: Level; middle?: Level; middle2?: Level; upper: Level }
 
 export interface FloorSection {
   id: string;
