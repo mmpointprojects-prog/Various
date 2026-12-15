@@ -42,9 +42,10 @@ export function SeatMap({ venue, setup, sections, picks, onToggle }: Props) {
       <path d={outline(shell, 1)} className="shell" />
       <path d={outline(Lw, 0)} className="floor-bg" />
       {sections.map((s) => {
+        if (s.kind !== 'floor' && isFiller(s.id)) return null; // no seats there: leave the map blank
         const L = picked.get(s.id);
         const d = s.kind === 'floor' ? `M${s.x0} ${s.z0} H${s.x1} V${s.z1} H${s.x0} Z` : sectorPath(s.level, s.a0, s.a1);
-        const name = s.kind !== 'floor' && isFiller(s.id) ? 'No seats (open stage end)' : secTitle(s) + (s.blocked ? ', closed for this setup' : L ? `, selected as seat ${L}` : '');
+        const name = secTitle(s) + (s.blocked ? ', closed for this setup' : L ? `, selected as seat ${L}` : '');
         return (
           <path
             key={s.id}

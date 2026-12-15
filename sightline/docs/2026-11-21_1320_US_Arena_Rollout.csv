@@ -77,132 +77,132 @@ wave,venue_id,arena,city,state,nba,nhl,status,notes
 6,mvp-arena,MVP Arena,Albany,NY,,,built,Concert arena (no NBA/NHL tenant)
 6,addition-financial-arena,Addition Financial Arena,Orlando,FL,,,built,Concert arena (no NBA/NHL tenant)
 6,save-mart-center,Save Mart Center,Fresno,CA,,,built,Concert arena (no NBA/NHL tenant)
-7,allegiant-stadium,Allegiant Stadium,Las Vegas,NV,,,built,Placeholder section numbering; check against the stadium chart
-7,atandt-stadium,AT&T Stadium,Arlington,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,acrisure-stadium,Acrisure Stadium,Pittsburgh,PA,,,built,Placeholder section numbering; check against the stadium chart
-7,bank-of-america-stadium,Bank of America Stadium,Charlotte,NC,,,built,Placeholder section numbering; check against the stadium chart
-7,caesars-superdome,Caesars Superdome,New Orleans,LA,,,built,Placeholder section numbering; check against the stadium chart
-7,everbank-stadium,EverBank Stadium,Jacksonville,FL,,,built,Placeholder section numbering; check against the stadium chart
-7,empower-field-at-mile-high,Empower Field at Mile High,Denver,CO,,,built,Placeholder section numbering; check against the stadium chart
-7,ford-field,Ford Field,Detroit,MI,,,built,Placeholder section numbering; check against the stadium chart
-7,geha-field-at-arrowhead-stadium,GEHA Field at Arrowhead Stadium,Kansas City,MO,,,built,Placeholder section numbering; check against the stadium chart
-7,gillette-stadium,Gillette Stadium,Foxborough,MA,,,built,Placeholder section numbering; check against the stadium chart
-7,hard-rock-stadium,Hard Rock Stadium,Miami Gardens,FL,,,built,Placeholder section numbering; check against the stadium chart
-7,highmark-stadium,Highmark Stadium,Orchard Park,NY,,,built,Placeholder section numbering; check against the stadium chart
-7,huntington-bank-field,Huntington Bank Field,Cleveland,OH,,,built,Placeholder section numbering; check against the stadium chart
-7,lambeau-field,Lambeau Field,Green Bay,WI,,,built,Placeholder section numbering; check against the stadium chart
-7,levis-stadium,Levi's Stadium,Santa Clara,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,lincoln-financial-field,Lincoln Financial Field,Philadelphia,PA,,,built,Placeholder section numbering; check against the stadium chart
-7,lucas-oil-stadium,Lucas Oil Stadium,Indianapolis,IN,,,built,Placeholder section numbering; check against the stadium chart
-7,lumen-field,Lumen Field,Seattle,WA,,,built,Placeholder section numbering; check against the stadium chart
-7,mandt-bank-stadium,M&T Bank Stadium,Baltimore,MD,,,built,Placeholder section numbering; check against the stadium chart
-7,mercedes-benz-stadium,Mercedes-Benz Stadium,Atlanta,GA,,,built,Placeholder section numbering; check against the stadium chart
-7,metlife-stadium,MetLife Stadium,East Rutherford,NJ,,,built,Placeholder section numbering; check against the stadium chart
-7,nissan-stadium,Nissan Stadium,Nashville,TN,,,built,Placeholder section numbering; check against the stadium chart
-7,nrg-stadium,NRG Stadium,Houston,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,northwest-stadium,Northwest Stadium,Landover,MD,,,built,Placeholder section numbering; check against the stadium chart
-7,paycor-stadium,Paycor Stadium,Cincinnati,OH,,,built,Placeholder section numbering; check against the stadium chart
-7,sofi-stadium,SoFi Stadium,Inglewood,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,soldier-field,Soldier Field,Chicago,IL,,,built,Placeholder section numbering; check against the stadium chart
-7,state-farm-stadium,State Farm Stadium,Glendale,AZ,,,built,Placeholder section numbering; check against the stadium chart
-7,u-s-bank-stadium,U.S. Bank Stadium,Minneapolis,MN,,,built,Placeholder section numbering; check against the stadium chart
-7,angel-stadium,Angel Stadium,Anaheim,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,chase-field,Chase Field,Phoenix,AZ,,,built,Placeholder section numbering; check against the stadium chart
-7,truist-park,Truist Park,Atlanta,GA,,,built,Placeholder section numbering; check against the stadium chart
-7,oriole-park-at-camden-yards,Oriole Park at Camden Yards,Baltimore,MD,,,built,Placeholder section numbering; check against the stadium chart
-7,fenway-park,Fenway Park,Boston,MA,,,built,Placeholder section numbering; check against the stadium chart
-7,wrigley-field,Wrigley Field,Chicago,IL,,,built,Placeholder section numbering; check against the stadium chart
-7,rate-field,Rate Field,Chicago,IL,,,built,Placeholder section numbering; check against the stadium chart
-7,great-american-ball-park,Great American Ball Park,Cincinnati,OH,,,built,Placeholder section numbering; check against the stadium chart
-7,progressive-field,Progressive Field,Cleveland,OH,,,built,Placeholder section numbering; check against the stadium chart
-7,coors-field,Coors Field,Denver,CO,,,built,Placeholder section numbering; check against the stadium chart
-7,comerica-park,Comerica Park,Detroit,MI,,,built,Placeholder section numbering; check against the stadium chart
-7,daikin-park,Daikin Park,Houston,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,kauffman-stadium,Kauffman Stadium,Kansas City,MO,,,built,Placeholder section numbering; check against the stadium chart
-7,uniqlo-field-at-dodger-stadium,UNIQLO Field at Dodger Stadium,Los Angeles,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,loandepot-park,loanDepot park,Miami,FL,,,built,Placeholder section numbering; check against the stadium chart
-7,american-family-field,American Family Field,Milwaukee,WI,,,built,Placeholder section numbering; check against the stadium chart
-7,target-field,Target Field,Minneapolis,MN,,,built,Placeholder section numbering; check against the stadium chart
-7,citi-field,Citi Field,Queens,NY,,,built,Placeholder section numbering; check against the stadium chart
-7,yankee-stadium,Yankee Stadium,Bronx,NY,,,built,Placeholder section numbering; check against the stadium chart
-7,sutter-health-park,Sutter Health Park,West Sacramento,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,citizens-bank-park,Citizens Bank Park,Philadelphia,PA,,,built,Placeholder section numbering; check against the stadium chart
-7,pnc-park,PNC Park,Pittsburgh,PA,,,built,Placeholder section numbering; check against the stadium chart
-7,petco-park,Petco Park,San Diego,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,oracle-park,Oracle Park,San Francisco,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,t-mobile-park,T-Mobile Park,Seattle,WA,,,built,Placeholder section numbering; check against the stadium chart
-7,busch-stadium,Busch Stadium,St. Louis,MO,,,built,Placeholder section numbering; check against the stadium chart
-7,tropicana-field,Tropicana Field,St. Petersburg,FL,,,built,Placeholder section numbering; check against the stadium chart
-7,globe-life-field,Globe Life Field,Arlington,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,nationals-park,Nationals Park,Washington,DC,,,built,Placeholder section numbering; check against the stadium chart
-7,q2-stadium,Q2 Stadium,Austin,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,tql-stadium,TQL Stadium,Cincinnati,OH,,,built,Placeholder section numbering; check against the stadium chart
-7,dicks-sporting-goods-park,Dick's Sporting Goods Park,Commerce City,CO,,,built,Placeholder section numbering; check against the stadium chart
-7,scottsmiracle-gro-field,ScottsMiracle-Gro Field,Columbus,OH,,,built,Placeholder section numbering; check against the stadium chart
-7,audi-field,Audi Field,Washington,DC,,,built,Placeholder section numbering; check against the stadium chart
-7,toyota-stadium,Toyota Stadium,Frisco,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,shell-energy-stadium,Shell Energy Stadium,Houston,TX,,,built,Placeholder section numbering; check against the stadium chart
-7,dignity-health-sports-park,Dignity Health Sports Park,Carson,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,bmo-stadium,BMO Stadium,Los Angeles,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,nu-stadium,Nu Stadium,Miami,FL,,,built,Placeholder section numbering; check against the stadium chart
-7,allianz-field,Allianz Field,St. Paul,MN,,,built,Placeholder section numbering; check against the stadium chart
-7,geodis-park,Geodis Park,Nashville,TN,,,built,Placeholder section numbering; check against the stadium chart
-7,sports-illustrated-stadium,Sports Illustrated Stadium,Harrison,NJ,,,built,Placeholder section numbering; check against the stadium chart
-7,interandco-stadium,Inter&Co Stadium,Orlando,FL,,,built,Placeholder section numbering; check against the stadium chart
-7,subaru-park,Subaru Park,Chester,PA,,,built,Placeholder section numbering; check against the stadium chart
-7,providence-park,Providence Park,Portland,OR,,,built,Placeholder section numbering; check against the stadium chart
-7,america-first-field,America First Field,Sandy,UT,,,built,Placeholder section numbering; check against the stadium chart
-7,snapdragon-stadium,Snapdragon Stadium,San Diego,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,paypal-park,PayPal Park,San Jose,CA,,,built,Placeholder section numbering; check against the stadium chart
-7,childrens-mercy-park,Children's Mercy Park,Kansas City,KS,,,built,Placeholder section numbering; check against the stadium chart
-7,energizer-park,Energizer Park,St. Louis,MO,,,built,Placeholder section numbering; check against the stadium chart
-8,red-rocks-amphitheatre,Red Rocks Amphitheatre,Morrison,CO,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,hollywood-bowl,Hollywood Bowl,Los Angeles,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,the-gorge-amphitheatre,The Gorge Amphitheatre,George,WA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,northwell-at-jones-beach-theater,Northwell at Jones Beach Theater,Wantagh,NY,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,pnc-bank-arts-center,PNC Bank Arts Center,Holmdel,NJ,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,xfinity-center,Xfinity Center,Mansfield,MA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,saratoga-performing-arts-center,Saratoga Performing Arts Center,Saratoga Springs,NY,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,merriweather-post-pavilion,Merriweather Post Pavilion,Columbia,MD,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,jiffy-lube-live,Jiffy Lube Live,Bristow,VA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,freedom-mortgage-pavilion,Freedom Mortgage Pavilion,Camden,NJ,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,the-pavilion-at-star-lake,The Pavilion at Star Lake,Burgettstown,PA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,blossom-music-center,Blossom Music Center,Cuyahoga Falls,OH,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,riverbend-music-center,Riverbend Music Center,Cincinnati,OH,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,ruoff-music-center,Ruoff Music Center,Noblesville,IN,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,pine-knob-music-theatre,Pine Knob Music Theatre,Clarkston,MI,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,credit-union-1-amphitheatre,Credit Union 1 Amphitheatre,Tinley Park,IL,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,huntington-bank-pavilion-at-northerly-island,Huntington Bank Pavilion at Northerly Island,Chicago,IL,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,hollywood-casino-amphitheatre,Hollywood Casino Amphitheatre,Maryland Heights,MO,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,azura-amphitheater,Azura Amphitheater,Bonner Springs,KS,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,walmart-amp,Walmart AMP,Rogers,AR,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,dos-equis-pavilion,Dos Equis Pavilion,Dallas,TX,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,cynthia-woods-mitchell-pavilion,Cynthia Woods Mitchell Pavilion,The Woodlands,TX,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,germania-insurance-amphitheater,Germania Insurance Amphitheater,Del Valle,TX,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,ascend-amphitheater,Ascend Amphitheater,Nashville,TN,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,firstbank-amphitheater,FirstBank Amphitheater,Franklin,TN,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,lakewood-amphitheatre,SCANA Energy Amphitheatre at Lakewood,Atlanta,GA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,ameris-bank-amphitheatre,Ameris Bank Amphitheatre,Alpharetta,GA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,synovus-bank-amphitheater-at-chastain-park,Synovus Bank Amphitheater at Chastain Park,Atlanta,GA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,coastal-credit-union-music-park-at-walnut-creek,Coastal Credit Union Music Park at Walnut Creek,Raleigh,NC,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,truliant-amphitheater,Truliant Amphitheater,Charlotte,NC,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,midflorida-credit-union-amphitheatre,MIDFLORIDA Credit Union Amphitheatre,Tampa,FL,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,ithink-financial-amphitheatre,iTHINK Financial Amphitheatre,West Palm Beach,FL,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,dailys-place,Daily's Place,Jacksonville,FL,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,orion-amphitheater,Orion Amphitheater,Huntsville,AL,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,farm-bureau-live,Farm Bureau Live,Virginia Beach,VA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,darien-lake-amphitheater,Darien Lake Amphitheater,Darien Center,NY,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,bethel-woods-center-for-the-arts,Bethel Woods Center for the Arts,Bethel,NY,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,xfinity-theatre,Meadows Music Theatre,Hartford,CT,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,shoreline-amphitheatre,Shoreline Amphitheatre,Mountain View,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,toyota-pavilion-at-concord,Toyota Pavilion at Concord,Concord,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,greek-theatre,Greek Theatre,Los Angeles,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,north-island-credit-union-amphitheatre,North Island Credit Union Amphitheatre,Chula Vista,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,fivepoint-amphitheatre,FivePoint Amphitheatre,Irvine,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,toyota-amphitheatre,Toyota Amphitheatre,Wheatland,CA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,talking-stick-resort-amphitheatre,Talking Stick Resort Amphitheatre,Phoenix,AZ,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,first-financial-credit-union-amphitheater,First Financial Credit Union Amphitheater,Albuquerque,NM,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,utah-first-credit-union-amphitheatre,Utah First Credit Union Amphitheatre,West Valley City,UT,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,fiddlers-green-amphitheatre,Fiddler's Green Amphitheatre,Greenwood Village,CO,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,white-river-amphitheatre,White River Amphitheatre,Auburn,WA,,,built,Placeholder pavilion + lawn layout; check against the venue chart
-8,mystic-lake-amphitheater,Mystic Lake Amphitheater,Shakopee,MN,,,built,Placeholder pavilion + lawn layout; check against the venue chart
+7,allegiant-stadium,Allegiant Stadium,Las Vegas,NV,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,atandt-stadium,AT&T Stadium,Arlington,TX,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+7,acrisure-stadium,Acrisure Stadium,Pittsburgh,PA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,bank-of-america-stadium,Bank of America Stadium,Charlotte,NC,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,caesars-superdome,Caesars Superdome,New Orleans,LA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,everbank-stadium,EverBank Stadium,Jacksonville,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,empower-field-at-mile-high,Empower Field at Mile High,Denver,CO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,ford-field,Ford Field,Detroit,MI,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,geha-field-at-arrowhead-stadium,GEHA Field at Arrowhead Stadium,Kansas City,MO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,gillette-stadium,Gillette Stadium,Foxborough,MA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,hard-rock-stadium,Hard Rock Stadium,Miami Gardens,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,highmark-stadium,Highmark Stadium,Orchard Park,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,huntington-bank-field,Huntington Bank Field,Cleveland,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,lambeau-field,Lambeau Field,Green Bay,WI,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,levis-stadium,Levi's Stadium,Santa Clara,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,lincoln-financial-field,Lincoln Financial Field,Philadelphia,PA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,lucas-oil-stadium,Lucas Oil Stadium,Indianapolis,IN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,lumen-field,Lumen Field,Seattle,WA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,mandt-bank-stadium,M&T Bank Stadium,Baltimore,MD,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+7,mercedes-benz-stadium,Mercedes-Benz Stadium,Atlanta,GA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,metlife-stadium,MetLife Stadium,East Rutherford,NJ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,nissan-stadium,Nissan Stadium,Nashville,TN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,nrg-stadium,NRG Stadium,Houston,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,northwest-stadium,Northwest Stadium,Landover,MD,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,paycor-stadium,Paycor Stadium,Cincinnati,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,sofi-stadium,SoFi Stadium,Inglewood,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,soldier-field,Soldier Field,Chicago,IL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,state-farm-stadium,State Farm Stadium,Glendale,AZ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,u-s-bank-stadium,U.S. Bank Stadium,Minneapolis,MN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,angel-stadium,Angel Stadium,Anaheim,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,chase-field,Chase Field,Phoenix,AZ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,truist-park,Truist Park,Atlanta,GA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,oriole-park-at-camden-yards,Oriole Park at Camden Yards,Baltimore,MD,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+7,fenway-park,Fenway Park,Boston,MA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,wrigley-field,Wrigley Field,Chicago,IL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,rate-field,Rate Field,Chicago,IL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,great-american-ball-park,Great American Ball Park,Cincinnati,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,progressive-field,Progressive Field,Cleveland,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,coors-field,Coors Field,Denver,CO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,comerica-park,Comerica Park,Detroit,MI,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,daikin-park,Daikin Park,Houston,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,kauffman-stadium,Kauffman Stadium,Kansas City,MO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,uniqlo-field-at-dodger-stadium,UNIQLO Field at Dodger Stadium,Los Angeles,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,loandepot-park,loanDepot park,Miami,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,american-family-field,American Family Field,Milwaukee,WI,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,target-field,Target Field,Minneapolis,MN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,citi-field,Citi Field,Queens,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,yankee-stadium,Yankee Stadium,Bronx,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,sutter-health-park,Sutter Health Park,West Sacramento,CA,,,built,Placeholder layout: the public chart lists no usable sections or home-plate position
+7,citizens-bank-park,Citizens Bank Park,Philadelphia,PA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,pnc-park,PNC Park,Pittsburgh,PA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,petco-park,Petco Park,San Diego,CA,,,built,Placeholder layout: the public chart lists no usable sections or home-plate position
+7,oracle-park,Oracle Park,San Francisco,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,t-mobile-park,T-Mobile Park,Seattle,WA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,busch-stadium,Busch Stadium,St. Louis,MO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,tropicana-field,Tropicana Field,St. Petersburg,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,globe-life-field,Globe Life Field,Arlington,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,nationals-park,Nationals Park,Washington,DC,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,q2-stadium,Q2 Stadium,Austin,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,tql-stadium,TQL Stadium,Cincinnati,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,dicks-sporting-goods-park,Dick's Sporting Goods Park,Commerce City,CO,,,built,Placeholder layout: the public chart lists no usable sections or home-plate position
+7,scottsmiracle-gro-field,ScottsMiracle-Gro Field,Columbus,OH,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+7,audi-field,Audi Field,Washington,DC,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,toyota-stadium,Toyota Stadium,Frisco,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,shell-energy-stadium,Shell Energy Stadium,Houston,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,dignity-health-sports-park,Dignity Health Sports Park,Carson,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,bmo-stadium,BMO Stadium,Los Angeles,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,nu-stadium,Nu Stadium,Miami,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,allianz-field,Allianz Field,St. Paul,MN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,geodis-park,Geodis Park,Nashville,TN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,sports-illustrated-stadium,Sports Illustrated Stadium,Harrison,NJ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,interandco-stadium,Inter&Co Stadium,Orlando,FL,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+7,subaru-park,Subaru Park,Chester,PA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,providence-park,Providence Park,Portland,OR,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,america-first-field,America First Field,Sandy,UT,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,snapdragon-stadium,Snapdragon Stadium,San Diego,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+7,paypal-park,PayPal Park,San Jose,CA,,,built,Placeholder layout: single-tier stadium; needs one-ring support in the model
+7,childrens-mercy-park,Children's Mercy Park,Kansas City,KS,,,built,Placeholder layout: single-tier stadium; needs one-ring support in the model
+7,energizer-park,Energizer Park,St. Louis,MO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,red-rocks-amphitheatre,Red Rocks Amphitheatre,Morrison,CO,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,hollywood-bowl,Hollywood Bowl,Los Angeles,CA,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,the-gorge-amphitheatre,The Gorge Amphitheatre,George,WA,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,northwell-at-jones-beach-theater,Northwell at Jones Beach Theater,Wantagh,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,pnc-bank-arts-center,PNC Bank Arts Center,Holmdel,NJ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,xfinity-center,Xfinity Center,Mansfield,MA,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,saratoga-performing-arts-center,Saratoga Performing Arts Center,Saratoga Springs,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,merriweather-post-pavilion,Merriweather Post Pavilion,Columbia,MD,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,jiffy-lube-live,Jiffy Lube Live,Bristow,VA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,freedom-mortgage-pavilion,Freedom Mortgage Pavilion,Camden,NJ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,the-pavilion-at-star-lake,The Pavilion at Star Lake,Burgettstown,PA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,blossom-music-center,Blossom Music Center,Cuyahoga Falls,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,riverbend-music-center,Riverbend Music Center,Cincinnati,OH,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,ruoff-music-center,Ruoff Music Center,Noblesville,IN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,pine-knob-music-theatre,Pine Knob Music Theatre,Clarkston,MI,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,credit-union-1-amphitheatre,Credit Union 1 Amphitheatre,Tinley Park,IL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,huntington-bank-pavilion-at-northerly-island,Huntington Bank Pavilion at Northerly Island,Chicago,IL,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,hollywood-casino-amphitheatre,Hollywood Casino Amphitheatre,Maryland Heights,MO,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,azura-amphitheater,Azura Amphitheater,Bonner Springs,KS,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,walmart-amp,Walmart AMP,Rogers,AR,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,dos-equis-pavilion,Dos Equis Pavilion,Dallas,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,cynthia-woods-mitchell-pavilion,Cynthia Woods Mitchell Pavilion,The Woodlands,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,germania-insurance-amphitheater,Germania Insurance Amphitheater,Del Valle,TX,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,ascend-amphitheater,Ascend Amphitheater,Nashville,TN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,firstbank-amphitheater,FirstBank Amphitheater,Franklin,TN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,lakewood-amphitheatre,SCANA Energy Amphitheatre at Lakewood,Atlanta,GA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,ameris-bank-amphitheatre,Ameris Bank Amphitheatre,Alpharetta,GA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,synovus-bank-amphitheater-at-chastain-park,Synovus Bank Amphitheater at Chastain Park,Atlanta,GA,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,coastal-credit-union-music-park-at-walnut-creek,Coastal Credit Union Music Park at Walnut Creek,Raleigh,NC,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,truliant-amphitheater,Truliant Amphitheater,Charlotte,NC,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,midflorida-credit-union-amphitheatre,MIDFLORIDA Credit Union Amphitheatre,Tampa,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,ithink-financial-amphitheatre,iTHINK Financial Amphitheatre,West Palm Beach,FL,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,dailys-place,Daily's Place,Jacksonville,FL,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,orion-amphitheater,Orion Amphitheater,Huntsville,AL,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,farm-bureau-live,Farm Bureau Live,Virginia Beach,VA,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,darien-lake-amphitheater,Darien Lake Amphitheater,Darien Center,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,bethel-woods-center-for-the-arts,Bethel Woods Center for the Arts,Bethel,NY,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,xfinity-theatre,Meadows Music Theatre,Hartford,CT,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,shoreline-amphitheatre,Shoreline Amphitheatre,Mountain View,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,toyota-pavilion-at-concord,Toyota Pavilion at Concord,Concord,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,greek-theatre,Greek Theatre,Los Angeles,CA,,,built,Placeholder layout: no readable public section chart yet (site blocks automated reads)
+8,north-island-credit-union-amphitheatre,North Island Credit Union Amphitheatre,Chula Vista,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,fivepoint-amphitheatre,FivePoint Amphitheatre,Irvine,CA,,,built,Placeholder layout: the public chart lists no usable sections or home-plate position
+8,toyota-amphitheatre,Toyota Amphitheatre,Wheatland,CA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,talking-stick-resort-amphitheatre,Talking Stick Resort Amphitheatre,Phoenix,AZ,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,first-financial-credit-union-amphitheater,First Financial Credit Union Amphitheater,Albuquerque,NM,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,utah-first-credit-union-amphitheatre,Utah First Credit Union Amphitheatre,West Valley City,UT,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,fiddlers-green-amphitheatre,Fiddler's Green Amphitheatre,Greenwood Village,CO,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,white-river-amphitheatre,White River Amphitheatre,Auburn,WA,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
+8,mystic-lake-amphitheater,Mystic Lake Amphitheater,Shakopee,MN,,,built,Rebuilt 2026-12-15 from the published section list (rows estimated)
