@@ -42,7 +42,7 @@ function concertMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
 
 function sportMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
   if (setup.sport === 'baseball') return baseballMetrics(sec, row, setup);
-  const p = seatPos(sec, row), football = setup.sport === 'football' || setup.sport === 'soccer', hockey = setup.sport === 'hockey';
+  const p = seatPos(sec, row), soccer = setup.sport === 'soccer', football = setup.sport === 'football' || soccer, hockey = setup.sport === 'hockey';
   const d = Math.hypot(p.x, p.y - 2, p.z);
   const ang = deg(Math.atan2(Math.abs(p.z), Math.abs(p.x) + 0.001)); // 0 = center sideline, 90 = behind the goal, basket or end zone
   const [sideMax, cornerMax] = football ? [40, 66] : [30, 60]; // a football field is long, so "sideline" reaches farther along it
@@ -68,8 +68,8 @@ function sportMetrics(sec: Section, row: number, setup: Setup): SeatMetrics {
   if (football && sec.kind === 'lower' && row <= 4) notes.push('Front rows sit just above field level. Players up close, but sideline staff and benches can block part of the field.');
   if (sec.kind !== 'floor') {
     if (view === 'Sideline') notes.push(football ? 'Sideline view. You see plays develop across the whole field.' : hockey ? 'Center-ice view. Both ends equally easy to follow.' : 'Sideline view. Both baskets equally easy to follow.');
-    if (view === 'Corner') notes.push(football ? 'Corner view. A diagonal look down the field, with the goal line at your end in clear sight.' : hockey ? 'Corner view. Plays coming into your end look great; you see both zones at an angle.' : 'Corner view. Good angle on both baskets, a little foreshortened.');
-    if (view === 'End') notes.push(football ? 'End zone view. Great for plays at your end; the far end is a long way off and yardage is hard to read.' : hockey ? 'Behind the goal. Your end is great; the far end is a long way off.' : 'Behind the basket. The near end is great; the far end flattens out.');
+    if (view === 'Corner') notes.push(soccer ? 'Corner view. A diagonal look across the pitch, with the goal at your end in clear sight.' : football ? 'Corner view. A diagonal look down the field, with the goal line at your end in clear sight.' : hockey ? 'Corner view. Plays coming into your end look great; you see both zones at an angle.' : 'Corner view. Good angle on both baskets, a little foreshortened.');
+    if (view === 'End') notes.push(soccer ? 'Behind the goal. Great for attacks at your end; the far goal is a long way off.' : football ? 'End zone view. Great for plays at your end; the far end is a long way off and yardage is hard to read.' : hockey ? 'Behind the goal. Your end is great; the far end is a long way off.' : 'Behind the basket. The near end is great; the far end flattens out.');
   }
   if (sec.kind === 'middle') notes.push('Mid-level view: high enough to read plays, still close to the action.');
   if (sec.kind === 'upper') notes.push(football ? 'Top deck. A broad view of plays developing; players look small, so you will lean on the video boards.' : 'High view of plays developing. Players look small; the scoreboard helps.');

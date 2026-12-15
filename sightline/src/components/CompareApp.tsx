@@ -296,7 +296,7 @@ export function CompareApp({ venue, events, eventsSource, asOf }: Props) {
                     </div>
                   </div>
                   <dl className="stats">
-                    <div><dt>{m.sport ? 'To center' : 'To stage'}</dt><dd>{Math.round(m.d)}<small>ft</small></dd></div>
+                    <div><dt>{setup.sport === 'baseball' ? 'To home plate' : m.sport ? 'To center' : 'To stage'}</dt><dd>{Math.round(m.d)}<small>ft</small></dd></div>
                     <div><dt>{m.sport ? 'View' : 'Angle'}</dt><dd>{m.sport ? m.view : Math.round(m.ang) + '°'}</dd></div>
                     <div><dt>Eye height</dt><dd>{Math.round(m.eye)}<small>ft</small></dd></div>
                     <div><dt>Sample price</dt><dd>${m.price}</dd></div>
