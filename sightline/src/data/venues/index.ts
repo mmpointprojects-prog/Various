@@ -26,7 +26,24 @@ import { kaseya } from './kaseya.ts';
 import { kia } from './kia.ts';
 import { raymondJames } from './raymond-james.ts';
 import { vystar } from './vystar.ts';
+import { unitedCenter } from './united-center.ts';
+import { fiservForum } from './fiserv-forum.ts';
+import { targetCenter } from './target-center.ts';
+import { grandCasino } from './grand-casino-arena.ts';
+import { enterpriseCenter } from './enterprise-center.ts';
+import { gainbridge } from './gainbridge-fieldhouse.ts';
+import { littleCaesars } from './little-caesars-arena.ts';
+import { rocketArena } from './rocket-arena.ts';
+import { nationwide } from './nationwide-arena.ts';
+import { ppgPaints } from './ppg-paints-arena.ts';
+import { tdGarden } from './td-garden.ts';
+import { msg } from './madison-square-garden.ts';
+import { barclays } from './barclays-center.ts';
+import { ubsArena } from './ubs-arena.ts';
+import { prudential } from './prudential-center.ts';
+import { keybank } from './keybank-center.ts';
+import { xfinityMobile } from './xfinity-mobile-arena.ts';
 
 /** Venues in display order. Event lists are snapshots of public schedules taken 2026-11-18 (Chase Center: 2026-11-21; wave 1 West and wave 2 South/Mid-Atlantic arenas: 2026-11-25). */
-export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne, raymondJames];
+export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne, raymondJames, unitedCenter, fiservForum, targetCenter, grandCasino, enterpriseCenter, gainbridge, littleCaesars, rocketArena, nationwide, ppgPaints, tdGarden, msg, barclays, ubsArena, prudential, keybank, xfinityMobile];
 export const SCHEDULE_AS_OF = '2026-11-18';

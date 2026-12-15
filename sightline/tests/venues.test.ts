@@ -49,6 +49,14 @@ for (const v of VENUES) {
     }
   });
 
+  test(`${v.name}: explicit section id lists match their ring`, () => {
+    for (const L of ringsOf(v.levels)) if (L.ids) {
+      assert.equal(L.ids.length, L.count, `${L.name} ids match count`);
+      assert.equal(L.first, 0); assert.equal(L.step ?? 1, 1);
+      assert.equal(new Set(L.ids).size, L.ids.length, `${L.name} ids unique`);
+    }
+  });
+
   test(`${v.name}: seating rings stack outward and upward without overlapping`, () => {
     const rings = ringsOf(v.levels);
     for (let i = 1; i < rings.length; i++) {

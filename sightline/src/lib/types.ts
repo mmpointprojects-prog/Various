@@ -23,6 +23,8 @@ export interface Level {
   centerNum: number;       // section number centered on the stage end (may be fractional)
   prefix?: string;         // section id prefix, e.g. 'C' for club sections C1–C35
   step?: number;           // numbering step between neighbouring sections (2 for 102, 104, …); default 1
+  ids?: string[];          // explicit section ids in order around the ring, for irregular numbering. Then first = 0, step = 1,
+                           // count = ids.length and centerNum is the (fractional) index of the section at the stage end.
 }
 
 /** Seating rings, inside out. `middle` is optional: a club level or second tier between lower and upper. */
