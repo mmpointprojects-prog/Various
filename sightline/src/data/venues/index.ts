@@ -60,7 +60,25 @@ import { moheganSun } from './mohegan-sun-arena.ts';
 import { sphere } from './sphere.ts';
 import { intuitDome } from './intuit-dome.ts';
 import { deltaCenter } from './delta-center.ts';
+import { michelobUltraArena } from './michelob-ultra-arena.ts';
+import { viejasArena } from './viejas-arena.ts';
+import { toyotaArena } from './toyota-arena.ts';
+import { desertDiamondArena } from './desert-diamond-arena.ts';
+import { simmonsBankArena } from './simmons-bank-arena.ts';
+import { chiHealthCenter } from './chi-health-center.ts';
+import { ruppArena } from './rupp-arena.ts';
+import { foodCityCenter } from './food-city-center.ts';
+import { legacyArena } from './legacy-arena.ts';
+import { bonSecoursWellnessArena } from './bon-secours-wellness-arena.ts';
+import { greensboroColiseum } from './greensboro-coliseum.ts';
+import { vanAndelArena } from './van-andel-arena.ts';
+import { pplCenter } from './ppl-center.ts';
+import { giantCenter } from './giant-center.ts';
+import { amicaMutualPavilion } from './amica-mutual-pavilion.ts';
+import { mvpArena } from './mvp-arena.ts';
+import { additionFinancialArena } from './addition-financial-arena.ts';
+import { saveMartCenter } from './save-mart-center.ts';
 
 /** Venues in display order. Event lists are snapshots of public schedules taken 2026-11-18 (Chase Center: 2026-11-21; wave 1 West and wave 2 South/Mid-Atlantic arenas: 2026-11-25). Venues added 2026-12-15 (waves 3–5, Intuit Dome, Delta Center) have no bundled events yet. */
-export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne, raymondJames, unitedCenter, fiservForum, targetCenter, grandCasino, enterpriseCenter, gainbridge, littleCaesars, rocketArena, nationwide, ppgPaints, tdGarden, msg, barclays, ubsArena, prudential, keybank, xfinityMobile, kiaForum, moodyCenter, ariatArena, cfgBank, bokCenter, yuengling, mgmGrandGarden, acrisure, gasSouth, allstateArena, tmobileCenter, kfcYum, pechanga, moheganSun, sphere, intuitDome, deltaCenter];
+export const VENUES: Venue[] = [kaseya, kia, benchmark, amerant, vystar, chase, crypto, ball, tmobile, golden1, sap, honda, climate, moda, mortgageMatchup, americanAirlines, toyota, frostBank, paycom, smoothieKing, fedexforum, bridgestone, stateFarm, spectrum, lenovo, capitalOne, raymondJames, unitedCenter, fiservForum, targetCenter, grandCasino, enterpriseCenter, gainbridge, littleCaesars, rocketArena, nationwide, ppgPaints, tdGarden, msg, barclays, ubsArena, prudential, keybank, xfinityMobile, kiaForum, moodyCenter, ariatArena, cfgBank, bokCenter, yuengling, mgmGrandGarden, acrisure, gasSouth, allstateArena, tmobileCenter, kfcYum, pechanga, moheganSun, sphere, intuitDome, deltaCenter, michelobUltraArena, viejasArena, toyotaArena, desertDiamondArena, simmonsBankArena, chiHealthCenter, ruppArena, foodCityCenter, legacyArena, bonSecoursWellnessArena, greensboroColiseum, vanAndelArena, pplCenter, giantCenter, amicaMutualPavilion, mvpArena, additionFinancialArena, saveMartCenter];
 export const SCHEDULE_AS_OF = '2026-11-18';
