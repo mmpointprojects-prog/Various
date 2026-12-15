@@ -1,30 +1,30 @@
 import type { Venue } from '../../lib/types.ts';
 import { footballSetup, soccerSetup, stadiumEndSetup, stadiumFloor } from './shared.ts';
 
-// NFL stadium: Patriots, Revolution. Placeholder 100/200/300 numbering on a standard football stadium bowl.
-// Generated 2026-12-15 (wave 7). Event list: none bundled yet; the planned Ticketmaster Discovery feed fills it.
+// NFL stadium. Rebuilt 2026-12-15 from the venue's published section list.
+// Event list: filled by the Ticketmaster sync (scripts/tm-sync.ts).
 export const gilletteStadium: Venue = {
-  id: "gillette-stadium", name: "Gillette Stadium", city: "Foxborough", state: "MA", ceiling: 160, openAir: true,
-  seatColors: [0x3a3f4a, 0x30343d, 0x5a5e68],
+  id: "gillette-stadium", name: "Gillette Stadium", city: "Foxborough", state: "MA", ceiling: 198, openAir: true,
+  seatColors: [3817290, 3159101, 5922408],
   levels: {
-    lower: { key: "lower", name: "100 Level", rx0: 125, rx1: 187, rz0: 245, rz1: 307, n: 3.0, rows: 27, y0: 5, rise: 1.4, count: 50, first: 0, centerNum: 12.0, ids: ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150"] },
-    middle: { key: "middle", name: "200 Level", rx0: 195, rx1: 255, rz0: 315, rz1: 375, n: 3.0, rows: 30, y0: 52, rise: 1.3, count: 50, first: 0, centerNum: 12.0, ids: ["201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218", "219", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "250"] },
-    upper: { key: "upper", name: "300 Level", rx0: 261, rx1: 327, rz0: 381, rz1: 447, n: 2.9, rows: 30, y0: 106, rise: 1.5, count: 50, first: 0, centerNum: 12.0, ids: ["301", "302", "303", "304", "305", "306", "307", "308", "309", "310", "311", "312", "313", "314", "315", "316", "317", "318", "319", "320", "321", "322", "323", "324", "325", "326", "327", "328", "329", "330", "331", "332", "333", "334", "335", "336", "337", "338", "339", "340", "341", "342", "343", "344", "345", "346", "347", "348", "349", "350"] },
+    lower: {"key": "lower", "name": "100 Level", "rx0": 125, "rx1": 216, "rz0": 245, "rz1": 336, "n": 3, "rows": 34, "y0": 5, "rise": 1.5, "count": 43, "first": 0, "centerNum": 19.0, "ids": ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143"]},
+    middle: {"key": "middle", "name": "200s and Cross Insurance Club", "rx0": 220, "rx1": 244, "rz0": 340, "rz1": 364, "n": 3, "rows": 10, "y0": 62.5, "rise": 2.2, "count": 44, "first": 0, "centerNum": 19.0, "ids": ["201", "202", "203", "204", "205", "CL6", "CL7", "CL8", "CL9", "CL10", "CL11", "CL12", "CL13", "214", "215", "216", "217", "218", "mx1", "mx2", "mx3", "mx4", "223", "224", "225", "226", "227", "CL28", "CL29", "CL30", "CL31", "CL32", "CL33", "CL34", "CL35", "236", "237", "238", "239", "240", "mx5", "mx6", "mx7", "mx8"]},
+    upper: {"key": "upper", "name": "300 Level", "rx0": 248, "rx1": 323, "rz0": 368, "rz1": 443, "n": 3, "rows": 28, "y0": 90.3, "rise": 2.6, "count": 40, "first": 0, "centerNum": 19.0, "ids": ["301", "302", "303", "304", "305", "306", "307", "308", "309", "310", "311", "312", "313", "314", "315", "316", "317", "318", "319", "320", "321", "322", "323", "324", "325", "326", "327", "328", "329", "330", "331", "332", "333", "334", "335", "336", "337", "338", "339", "340"]},
   },
   setups: {
-    end: stadiumEndSetup(["111", "112", "113", "114", "115", "211", "212", "213", "214", "215", "311", "312", "313", "314", "315"], stadiumFloor(),
-      "End stage: the stage sits in the north end zone; the end-zone sections behind it are closed. Placeholder numbering."),
-    football: footballSetup("Football (Patriots, Revolution): the field runs north to south. Placeholder numbering, so sideline sections are approximate."),
-    soccer: soccerSetup("Soccer (Patriots, Revolution): the pitch sits on the football field. Placeholder numbering."),
+    end: stadiumEndSetup(["117", "118", "119", "120", "121", "122", "123", "217", "218", "223", "317", "318", "319", "320", "321", "322", "323"], stadiumFloor(),
+      "Concert: the stage is modeled at one end zone (which end varies by tour; check the show's chart). The end-zone sections behind it are closed."),
+    football: footballSetup("Football (Patriots, Revolution): the field runs north to south."),
+    soccer: soccerSetup("Soccer (Patriots, Revolution): the pitch sits on the football field."),
   },
   defaults: {
-    end: [{L: "A", sec: "F2", row: 8}, {L: "B", sec: "138", row: 14}, {L: "C", sec: "125", row: 12}, {L: "D", sec: "338", row: 6}],
-    football: [{L: "A", sec: "125", row: 6}, {L: "B", sec: "138", row: 4}, {L: "C", sec: "225", row: 8}, {L: "D", sec: "325", row: 10}],
-    soccer: [{L: "A", sec: "125", row: 6}, {L: "B", sec: "138", row: 4}, {L: "C", sec: "225", row: 8}, {L: "D", sec: "325", row: 10}],
+    end: [{"L": "A", "sec": "F2", "row": 8}, {"L": "B", "sec": "141", "row": 14}, {"L": "C", "sec": "133", "row": 12}, {"L": "D", "sec": "340", "row": 6}],
+    football: [{"L": "A", "sec": "131", "row": 6}, {"L": "B", "sec": "131", "row": 20}, {"L": "C", "sec": "120", "row": 8}, {"L": "D", "sec": "310", "row": 8}],
+    soccer: [{"L": "A", "sec": "131", "row": 6}, {"L": "B", "sec": "131", "row": 20}, {"L": "C", "sec": "120", "row": 8}, {"L": "D", "sec": "310", "row": 8}],
   },
-  modelNotes: "Placeholder layout: section numbers follow a generic 100/200/300 pattern and are not checked against this stadium's own chart, and the bowl uses a standard football stadium shape, so distances and angles are approximate. Check the real chart before relying on a section label. Suites and clubs are not modeled.",
+  modelNotes: "Levels and section numbers follow the stadium's published section list; the end zones are placed from the 50-yard-line sections. Gaps with no public seats (suite levels, open ends, outfield) are drawn empty. Row counts, level depths and heights are estimates. Cross Insurance Club (CL6–CL13, CL28–CL35) sits on the sidelines of the 200s ring. Field sections and The Fort are not modeled.",
   sources: [
-    { label: "Seating chart to check against (RateYourSeats)", url: "https://www.rateyourseats.com/gillette-stadium/seating/sections" },
+    { label: "RateYourSeats: Gillette Stadium sections", url: "https://www.rateyourseats.com/gillette-stadium/seating/sections" },
   ],
   events: [],
 };
