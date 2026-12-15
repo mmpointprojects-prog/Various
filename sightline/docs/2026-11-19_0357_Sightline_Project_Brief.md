@@ -1,6 +1,6 @@
 # Sightline: project brief
 
-Last updated 2026-12-15 (3 a.m.). Upload this file to the Sightline Project's knowledge so every new chat starts with full context.
+Last updated 2026-12-15 (4 a.m.). Upload this file to the Sightline Project's knowledge so every new chat starts with full context.
 
 ## What Sightline is
 
@@ -60,6 +60,23 @@ don't name products we're working on without discussing it with him first.
   - Each Ticketmaster event shows a "Tickets on Ticketmaster" button. The Impact affiliate id is not wired in yet.
   - Tested with fixtures shaped like the documented API responses (7 new tests, 1,464 total); not yet run against
     the live API. Run it daily once the key arrives (about one call per venue; the free key allows 5,000 a day).
+- 2026-12-15 (4 a.m.): **105 of the 129 placeholder stadiums and amphitheaters rebuilt from their published section
+  lists** (RateYourSeats; Jones Beach from A View From My Seat). Pushed to `sightline` (b48fe74, f7e4c5e, 354e627).
+  - 36 amphitheaters: real tiers and section names (front to back), lawn as GA. Row counts and tier depths estimated.
+  - 27 NFL stadiums: real levels (up to four), sideline suite gaps and open ends drawn empty, field orientation from
+    the published 50-yard-line sections; domes drawn indoors. Concert stage end is still a choice (varies by tour).
+  - 26 MLB ballparks: seats run foul pole to foul pole with an open outfield; home plate from the published
+    behind-the-plate sections (estimated at Coors, Comerica, Target Field, Tropicana, Nationals, loanDepot).
+    Dodger Stadium uses its odd/even numbering out from home plate.
+  - 16 MLS stadiums: real levels, partial upper decks on the correct sideline where published.
+  - Still placeholders (24): The Gorge, Xfinity Center, Huntington Bank Pavilion, Hollywood Casino Amph., Chastain,
+    Walnut Creek, Daily's Place, Orion, Farm Bureau Live, Meadows, Greek Theatre, FivePoint, Red Rocks, Hollywood Bowl,
+    AT&T Stadium, M&T Bank Stadium, Camden Yards, Sutter Health Park, Petco Park, ScottsMiracle-Gro Field,
+    Inter&Co Stadium, Dick's Sporting Goods Park (pages block automated reads or list nothing usable), and
+    Children's Mercy Park and PayPal Park (single-tier; the model needs one-ring support). Reasons are in the rollout CSV.
+  - Engine: filler (no-seat) slots are always closed, drawn empty in open-air venues and blank on the map; an optional
+    second middle ring (`middle2`, migration `20261215030000_middle2_ring.sql`) allows four seated levels.
+  - Visual check: PNC Bank Arts Center, Dodger Stadium and Q2 Stadium rendered in headless Chrome with no page errors.
 - Until the first sync runs, 183 venues have no events. The concert arenas from 2026-12-15 only have an end-stage
   setup (college basketball and AHL hockey setups not added), so their games will be left out of the feed.
 - Arena models from 2026-12-15 were built from RateYourSeats section lists plus one or two section pages per venue.
@@ -120,7 +137,8 @@ don't name products we're working on without discussing it with him first.
 6. Move the code to its own private repo (and confirm no keys or secrets are committed).
 7. Ticketmaster: when the key is approved, put it in `.env.local`, run `npm run tm:match` (fix unmatched venues by
    hand), then `npm run tm:sync`. Link the Impact affiliate id so ticket clicks earn commission.
-8. Replace the 129 placeholder layouts (stadiums, amphitheaters) with real section numbers from each venue's chart.
+8. Finish the 24 remaining placeholder layouts (list above): needs another readable source per venue, and one-ring
+   support for single-tier stadiums. Row counts on rebuilt stadiums and amphitheaters are still estimates.
 9. Add college basketball and AHL hockey setups to concert arenas that host them, so those games appear.
 10. Model gaps: suites, loge boxes, courtside clubs; partial club rings; The Wall at Intuit Dome (drawn as normal
     sections); Sphere's dome screen and 400 Level; Delta Center's 500s/600s; estimated stage ends listed above.
